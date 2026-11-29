@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUTETIUM (Lu - 71) - Nhấp Nháy PET LSO/LYSO, ¹⁷⁷Lu &amp; Định Tuổi ¹⁷⁶Lu/¹⁷⁶Hf</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, Space Grotesk & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            950: '#020617',
+                        },
+                        lu71: {
+                            indigo: '#818cf8',
+                            violet: '#a78bfa',
+                            cyan: '#22d3ee',
+                        }
+                    },
+                    boxShadow: {
+                        'lu71-scint': '0 0 28px rgba(129, 140, 248, 0.34), 0 0 56px rgba(34, 211, 238, 0.16)',
+                        'lu71-nuc': '0 0 28px rgba(167, 139, 250, 0.34), 0 0 56px rgba(56, 189, 248, 0.16)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Lưới tọa độ khoa học mờ trên nền slate-950 */
+        .scientific-grid {
+            background-color: #020617;
+            background-image:
+                linear-gradient(to right, rgba(129, 140, 248, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(34, 211, 238, 0.045) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        /* Thẻ kính mờ chuẩn khoa học hiện đại */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+    </style>
+</head>
+<body class="scientific-grid text-slate-200 font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200 overflow-x-hidden">
+
+    <!-- Ánh sáng nền chàm-tím nhấp nháy LSO/LYSO & xanh ngọc lam quang học -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-44 -left-44 w-[32rem] h-[32rem] bg-indigo-500/14 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -right-44 w-[36rem] h-[36rem] bg-cyan-500/12 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-1/4 w-[28rem] h-[28rem] bg-violet-500/12 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- 1. THANH ĐIỀU HƯỚNG DÍNH PHÍA TRÊN -->
+    <nav class="sticky top-0 z-50 backdrop-blur-xl bg-slate-950/85 border-b border-indigo-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-3">
+                <!-- Huy hiệu thương hiệu Lu-71 · LUTETIUM -->
+                <a href="#overview" class="flex items-center gap-3 group flex-shrink-0">
+                    <span class="px-2.5 h-9 rounded-xl bg-gradient-to-br from-indigo-400 via-violet-300 to-cyan-300 flex items-center justify-center text-slate-950 font-mono font-extrabold text-sm shadow-lu71-scint group-hover:scale-105 transition-transform">
+                        71 Lu
+                    </span>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold tracking-wider text-white text-sm sm:text-base leading-none">
+                            Lu-71 · LUTETIUM
+                        </span>
+                        <span class="text-[10px] font-mono text-indigo-300 tracking-widest mt-0.5">
+                            ¹⁷⁵Lu (~97,41%) • [Xe] 4f¹⁴ 5d¹ 6s² • LSO/LYSO ~420 nm • ¹⁷⁷Lu &amp; ¹⁷⁶Lu/¹⁷⁶Hf
+                        </span>
+                    </div>
+                </a>
+
+                <!-- 5 liên kết cuộn mượt -->
+                <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-300">
+                    <a href="#overview" class="hover:text-indigo-300 transition-colors">Tổng quan</a>
+                    <a href="#atom" class="hover:text-violet-300 transition-colors">Mô hình nguyên tử</a>
+                    <a href="#properties" class="hover:text-cyan-300 transition-colors">Tính chất &amp; Phổ</a>
+                    <a href="#lab" class="px-3.5 py-1.5 rounded-xl bg-indigo-500/15 border border-indigo-400/40 text-indigo-200 hover:bg-indigo-500/25 hover:shadow-lu71-scint transition-all flex items-center gap-1.5">
+                        <i data-lucide="flask-conical" class="w-4 h-4 text-indigo-300"></i> Phòng thí nghiệm
+                    </a>
+                    <a href="#applications" class="hover:text-cyan-300 transition-colors">Ứng dụng &amp; Trắc nghiệm</a>
+                </div>
+
+                <!-- Nút nhảy nhanh trên thiết bị di động -->
+                <div class="md:hidden">
+                    <a href="#lab" class="px-3 py-1.5 rounded-lg bg-indigo-500/15 border border-indigo-400/40 text-indigo-200 text-xs font-mono">
+                        Lab PET / ¹⁷⁷Lu
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SECTION & THẺ TUẦN HOÀN TƯƠNG TÁC Lu - 71 -->
+    <header id="overview" class="relative z-10 pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-800/80 scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                <!-- Nội dung giới thiệu & các chỉ số chuẩn -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full glass-card border border-indigo-500/35 text-xs font-mono">
+                        <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+                        <span class="text-indigo-300">Lanthanide / Khối f · Chu kỳ 6</span>
+                        <span class="text-slate-600">•</span>
+                        <span class="text-cyan-300">TINH THỂ NHẤP NHÁY LSO/LYSO &amp; QUANG HỌC</span>
+                        <span class="text-slate-600">•</span>
+                        <span class="text-violet-300">Y HỌC HẠT NHÂN ¹⁷⁷Lu &amp; ĐỊNH TUỔI ¹⁷⁶Lu/¹⁷⁶Hf</span>
+                    </div>
+
+                    <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
+                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-300 via-violet-300 to-cyan-300">
+                            Luteti (Lutetium — Lu)
+                        </span>
+                        <span class="block text-xl sm:text-3xl lg:text-4xl font-semibold text-slate-300 mt-2">
+                            Tinh Thể Nhấp Nháy LSO/LYSO &amp; Quang Học, Y Học Hạt Nhân ¹⁷⁷Lu &amp; Định Tuổi ¹⁷⁶Lu/¹⁷⁶Hf
+                        </span>
+                    </h1>
+
+                    <p class="text-slate-300/90 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Luteti (số nguyên tử <span class="font-mono text-indigo-300 font-semibold">Z = 71</span>, nguyên tử khối chuẩn <span class="font-mono text-white font-semibold">~174,967 u</span>, cấu hình electron <span class="font-mono text-indigo-300 font-semibold">[Xe] 4f¹⁴ 5d¹ 6s²</span>) là nguyên tố cuối dãy <strong class="text-violet-300">Lanthanide / Khối f (Chu kỳ 6)</strong>, đồng thời là nguyên tố cứng nhất và có khối lượng riêng cao nhất trong dãy lanthanide (<span class="font-mono text-cyan-300 font-semibold">~9,84 g/cm³</span>). Luteti đóng vai trò quan trọng trong <strong class="text-indigo-300">tinh thể nhấp nháy LSO/LYSO</strong> (phát xạ đỉnh Ce³⁺ quanh <span class="font-mono text-cyan-300">~420 nm</span>) cho máy chụp PET, liệu pháp đồng vị phóng xạ <strong class="text-violet-300">¹⁷⁷Lu</strong> (t½ ~6,647 ngày) trong y học hạt nhân và hệ đồng vị <strong class="text-cyan-300">¹⁷⁶Lu/¹⁷⁶Hf</strong> trong địa niên học.
+                    </p>
+
+                    <!-- Nút hành động -->
+                    <div class="flex flex-wrap gap-4 pt-1">
+                        <a href="#lab" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-400 via-violet-400 to-cyan-300 text-slate-950 font-bold text-sm sm:text-base shadow-lu71-scint hover:scale-[1.02] transition-all flex items-center gap-2">
+                            <i data-lucide="flask-conical" class="w-4 h-4"></i> Mở Phòng Thí Nghiệm (PET LSO/LYSO &amp; ¹⁷⁷Lu / ¹⁷⁶Lu)
+                        </a>
+                        <a href="#atom" class="px-6 py-3.5 rounded-xl glass-card border border-violet-400/40 hover:border-violet-400 text-violet-200 font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
+                            <i data-lucide="atom" class="w-4 h-4 text-violet-400"></i> Mô Hình Nguyên Tử ¹⁷⁵Lu
+                        </a>
+                    </div>
+
+                    <!-- Các thông số chuẩn của Luteti -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2.5 pt-4">
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-indigo-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Số nguyên tử</div>
+                            <div class="text-base sm:text-lg font-mono font-extrabold text-indigo-300 mt-1">Z = 71</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">Lanthanide · Khối f · CK6</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-violet-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Nguyên tử khối</div>
+                            <div class="text-xs sm:text-sm font-mono font-bold text-white mt-1.5">~174,967 u</div>
+                            <div class="text-[10px] text-violet-300 mt-0.5">Khối lượng chuẩn</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-indigo-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Cấu hình e⁻</div>
+                            <div class="text-[11px] sm:text-xs font-mono font-extrabold text-indigo-300 mt-1.5">[Xe] 4f¹⁴ 5d¹ 6s²</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">K:2 L:8 M:18 N:32 O:9 P:2</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-cyan-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Khối lượng riêng</div>
+                            <div class="text-xs sm:text-sm font-mono font-extrabold text-cyan-300 mt-1.5">~9,84 g/cm³</div>
+                            <div class="text-[10px] text-cyan-200/80 mt-0.5">Cứng &amp; nặng nhất Ln</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-violet-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Nóng chảy</div>
+                            <div class="text-xs sm:text-sm font-mono font-extrabold text-violet-300 mt-1.5">~1.652 °C</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">Nhiệt độ cao</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-violet-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Điểm sôi</div>
+                            <div class="text-xs sm:text-sm font-mono font-extrabold text-violet-300 mt-1.5">~3.402 °C</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">Lanthanide điển hình</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-cyan-400/40 transition-colors col-span-2 sm:col-span-1">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Đồng vị phổ biến</div>
+                            <div class="text-xs sm:text-sm font-mono font-extrabold text-white mt-1.5">¹⁷⁵Lu ~97,41%</div>
+                            <div class="text-[10px] text-cyan-300 mt-0.5">Cùng ¹⁷⁶Lu (~2,59%)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thẻ nguyên tố tuần hoàn tương tác Lu - 71 (Nhấp để chuyển đổi giữa Chế độ A & Chế độ B) -->
+                <div class="lg:col-span-4 flex justify-center lg:justify-end">
+                    <div id="lu71PeriodicCard" role="button" tabindex="0"
+                        title="Nhấp để chuyển đổi giữa Chế độ A: Tinh thể nhấp nháy LSO/LYSO & Quang học và Chế độ B: Y học hạt nhân ¹⁷⁷Lu & Định tuổi ¹⁷⁶Lu/¹⁷⁶Hf"
+                        class="relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl glass-card border-2 border-indigo-400/65 shadow-lu71-scint transition-all duration-500 hover:scale-[1.02]">
+
+                        <div class="flex justify-between items-start">
+                            <span id="cardZ71" class="font-mono text-4xl font-extrabold text-indigo-300 transition-colors">71</span>
+                            <div class="text-right">
+                                <span id="cardModeBadge71" class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 font-mono text-xs border border-indigo-400/40 transition-all">
+                                    Tinh thể nhấp nháy LSO/LYSO &amp; Quang học
+                                </span>
+                                <div class="text-xs font-mono text-slate-400 mt-1.5">2, 8, 18, 32, 9, 2 • Chu kỳ 6</div>
+                            </div>
+                        </div>
+
+                        <div class="my-7 text-center">
+                            <div id="cardSymbolLu71" class="font-display text-8xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-indigo-200 to-cyan-300 drop-shadow-[0_0_20px_rgba(129,140,248,0.65)] transition-all duration-500">
+                                Lu
+                            </div>
+                            <div class="text-xl font-display font-bold tracking-widest text-white uppercase mt-2">
+                                Lutetium
+                            </div>
+                            <div id="cardSub71" class="text-xs font-mono text-cyan-300 mt-1.5">
+                                LSO/LYSO phát xạ Ce³⁺ ~420 nm • Mật độ cao ~9,84 g/cm³
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-800 flex justify-between items-center font-mono text-xs">
+                            <div>
+                                <span class="text-slate-400 block text-[10px]">Nguyên tử khối</span>
+                                <span class="text-white font-bold text-sm">~174,967 u</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-slate-400 block text-[10px]">Chế độ hiển thị</span>
+                                <span id="cardMeta71" class="text-indigo-300 font-bold text-sm">LSO/LYSO • ¹⁷⁵Lu ~97,41%</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-3 text-center text-[11px] font-mono text-slate-400">
+                            <i data-lucide="repeat" class="w-3.5 h-3.5 inline mr-1 text-indigo-400"></i> Nhấp thẻ để đổi Chế độ A (LSO/LYSO &amp; Quang học) / Chế độ B (¹⁷⁷Lu &amp; ¹⁷⁶Lu/¹⁷⁶Hf)
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-24">
+
+        <!-- SECTION 2 (#atom) — MÔ HÌNH NGUYÊN TỬ ¹⁷⁵Lu TƯƠNG TÁC (HTML5 CANVAS) -->
+        <section id="atom" class="scroll-mt-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+                <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                        <span class="w-2 h-8 rounded-full bg-gradient-to-b from-indigo-400 to-cyan-300 shadow-lu71-scint"></span>
+                        Mô Hình Nguyên Tử Luteti-175 (¹⁷⁵Lu) Tương Tác
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                        Hạt nhân đồng vị bền phổ biến <span class="text-indigo-300 font-mono">¹⁷⁵Lu (~97,41%)</span> gồm <span class="text-indigo-400 font-mono">71 proton</span> và <span class="text-slate-200 font-mono">104 neutron</span> dao động nhiệt nhẹ tại tâm, bao quanh bởi <span class="text-cyan-300 font-mono">71 electron</span> trên 6 lớp vỏ (<span class="font-mono text-white">K:2, L:8, M:18, N:32, O:9, P:2</span>), làm nổi bật phân lớp <span class="font-mono text-violet-300">4f¹⁴</span> đầy đủ và electron hóa trị đặc trưng <span class="font-mono text-cyan-300">5d¹</span> (cùng cặp <span class="font-mono text-indigo-300">6s²</span>).
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-300 glass-card px-3.5 py-2 rounded-xl border border-slate-800">
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-400 inline-block"></span> Proton (71)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-200 inline-block"></span> Neutron (104)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block shadow-[0_0_8px_#22d3ee]"></span> 4f¹⁴ &amp; 5d¹ đặc trưng</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 glass-card border border-slate-800 rounded-3xl p-4 sm:p-6">
+                <!-- Khung Canvas Nguyên tử Lu-175 -->
+                <div class="lg:col-span-8 relative rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center min-h-[420px] sm:min-h-[520px]" id="lu71-atom-wrapper">
+                    <canvas id="lu71AtomCanvas" class="w-full h-full block"></canvas>
+
+                    <!-- HUD thông tin nguyên tử -->
+                    <div class="absolute top-3 left-3 pointer-events-none font-mono text-[11px] sm:text-xs bg-slate-950/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-800 space-y-0.5">
+                        <div class="text-slate-300">HẠT NHÂN: <span class="text-indigo-300">¹⁷⁵Lu (71p + 104n) • ~97,41%</span></div>
+                        <div id="lu71ValenceHud" class="text-cyan-300">4f¹⁴ ĐẦY &amp; 5d¹ HÓA TRỊ • XUNG NHẤP NHÁY: ĐANG BẬT</div>
+                    </div>
+                </div>
+
+                <!-- Bảng điều khiển & bảng phân bố từng lớp vỏ tương tác -->
+                <div class="lg:col-span-4 flex flex-col justify-between space-y-4 bg-slate-900/90 p-5 rounded-2xl border border-slate-800">
+                    <div class="space-y-3.5">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                            <h3 class="font-display font-bold text-white text-lg flex items-center gap-2">
+                                <i data-lucide="sliders" class="w-4 h-4 text-indigo-400"></i> Điều Khiển Nguyên Tử
+                            </h3>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" id="lu71BurstBtn" title="Kích hoạt chùm photon nhấp nháy ~420 nm"
+                                    class="px-2.5 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 font-mono text-xs font-bold hover:bg-cyan-500/30 transition-all flex items-center gap-1 cursor-pointer">
+                                    <i data-lucide="zap" class="w-3.5 h-3.5 text-cyan-300"></i>
+                                    <span>Xung photon</span>
+                                </button>
+                                <button type="button" id="lu71PlayPauseBtn"
+                                    class="px-3 py-1.5 rounded-xl bg-indigo-500/20 border border-indigo-400/40 text-indigo-200 font-mono text-xs font-bold hover:bg-indigo-500/30 transition-all flex items-center gap-1.5 cursor-pointer">
+                                    <i id="lu71PlayPauseIcon" data-lucide="pause" class="w-3.5 h-3.5"></i>
+                                    <span id="lu71PlayPauseText">Tạm dừng</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Thanh trượt tốc độ quay -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-1.5">
+                                <label for="lu71SpeedSlider" class="text-slate-300 font-medium">Tốc độ quay electron</label>
+                                <span id="lu71SpeedValue" class="font-mono text-indigo-400 font-bold">1.0x</span>
+                            </div>
+                            <input type="range" id="lu71SpeedSlider" min="0.1" max="3" step="0.1" value="1"
+                                class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-400">
+                        </div>
+
+                        <!-- Bật/tắt đường quỹ đạo -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Đường quỹ đạo</div>
+                                <div class="text-[11px] text-slate-400">6 lớp vỏ K → P</div>
+                            </div>
+                            <button type="button" id="toggleLu71OrbitsBtn" aria-pressed="true"
+                                class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-indigo-400 transition-colors duration-200">
+                                <span id="toggleLu71OrbitsKnob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-slate-950 shadow transition duration-200 translate-x-5"></span>
+                            </button>
+                        </div>
+
+                        <!-- Bật/tắt hiệu ứng nhấp nháy & hóa trị (4f¹⁴ & 5d¹ 6s²) -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-cyan-500/30">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Xung nhấp nháy &amp; hóa trị (4f¹⁴, 5d¹ 6s²)</div>
+                                <div class="text-[11px] text-slate-400">Phân lớp 4f¹⁴ đầy &amp; electron hóa trị 5d¹</div>
+                            </div>
+                            <button type="button" id="toggleLu71ValenceBtn" aria-pressed="true"
+                                class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-cyan-400 transition-colors duration-200">
+                                <span id="toggleLu71ValenceKnob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-slate-950 shadow transition duration-200 translate-x-5"></span>
+                            </button>
+                        </div>
+
+                        <!-- Chuyển phép chiếu 2D / 3D -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Phép chiếu 2D / 3D</div>
+                                <div class="text-[11px] text-slate-400">Mặt phẳng hoặc góc nghiêng 3D</div>
+                            </div>
+                            <button type="button" id="toggleLu713DBtn"
+                                class="px-3 py-1 rounded-lg bg-violet-500/20 border border-violet-400/40 text-violet-200 font-mono text-xs font-bold hover:bg-violet-500/30 transition-all cursor-pointer">
+                                Phép chiếu: 3D
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bảng phân bố từng lớp vỏ tương tác (K:2, L:8, M:18, N:32, O:9, P:2) -->
+                    <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2.5">
+                        <div class="flex justify-between items-center text-xs font-mono">
+                            <span class="text-slate-400 uppercase">Phân bố từng lớp vỏ</span>
+                            <span class="text-cyan-300 font-bold">4f¹⁴ 5d¹ 6s² • Tổng 71 e⁻</span>
+                        </div>
+                        <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-center font-mono">
+                            <button type="button" data-lu-shell="K"
+                                class="lu-shell-btn p-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-indigo-400/60 transition-all cursor-pointer">
+                                <div class="text-[9px] text-slate-400">K (n=1)</div>
+                                <div class="text-xs font-bold text-white">2</div>
+                            </button>
+                            <button type="button" data-lu-shell="L"
+                                class="lu-shell-btn p-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-indigo-400/60 transition-all cursor-pointer">
+                                <div class="text-[9px] text-slate-400">L (n=2)</div>
+                                <div class="text-xs font-bold text-white">8</div>
+                            </button>
+                            <button type="button" data-lu-shell="M"
+                                class="lu-shell-btn p-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-indigo-400/60 transition-all cursor-pointer">
+                                <div class="text-[9px] text-slate-400">M (n=3)</div>
+                                <div class="text-xs font-bold text-white">18</div>
+                            </button>
+                            <button type="button" data-lu-shell="N"
+                                class="lu-shell-btn p-1.5 rounded-lg bg-violet-950/60 border border-violet-400/50 hover:border-violet-300 transition-all cursor-pointer">
+                                <div class="text-[9px] text-violet-300">N (4f¹⁴)</div>
+                                <div class="text-xs font-bold text-violet-200">32</div>
+                            </button>
+                            <button type="button" data-lu-shell="O"
+                                class="lu-shell-btn p-1.5 rounded-lg bg-indigo-950/60 border border-indigo-400/50 hover:border-indigo-300 transition-all cursor-pointer">
+                                <div class="text-[9px] text-indigo-300">O (5d¹)</div>
+                                <div class="text-xs font-bold text-indigo-200">9</div>
+                            </button>
+                            <button type="button" data-lu-shell="P"
+                                class="lu-shell-btn p-1.5 rounded-lg bg-cyan-950/60 border border-cyan-400/50 hover:border-cyan-300 transition-all cursor-pointer">
+                                <div class="text-[9px] text-cyan-300">P (6s²)</div>
+                                <div class="text-xs font-bold text-cyan-200">2</div>
+                            </button>
+                        </div>
+                        <div id="lu71ShellDetail" class="text-[11px] text-slate-300 font-sans pt-1 bg-slate-900/70 p-2.5 rounded-xl border border-slate-800/80">
+                            <strong class="text-violet-300 font-mono">Lớp N (n=4 • 32 e⁻ — Phân lớp 4f¹⁴ đầy đủ):</strong> Phân lớp 4f của Luteti đã bão hòa đủ 14 electron; khi mất 3 electron để tạo <span class="font-mono text-cyan-300">Lu³⁺ ([Xe] 4f¹⁴)</span>, ion có cấu hình lớp vỏ đóng nghịch từ (nhấp hoặc di chuột vào K, L, M, N, O, P).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3 (#properties) — LỊCH SỬ, TÍNH CHẤT, SO SÁNH TRẠNG THÁI/ỨNG DỤNG & BIỂU ĐỒ PHỔ (380–650 nm) -->
+        <section id="properties" class="scroll-mt-20 space-y-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Lịch sử phát hiện 1906–1907 (Urbain, Welsbach, Charles James) & tên Lutetia -->
+                <div class="lg:col-span-6 rounded-3xl glass-card border border-slate-800 hover:border-indigo-400/40 p-6 sm:p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-400">
+                                <i data-lucide="compass" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Lịch Sử Phát Hiện (1906–1907) &amp; Tên Lutetia</h2>
+                                <p class="text-xs font-mono text-slate-400">Georges Urbain • Carl Auer von Welsbach • Charles James</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3.5 text-sm text-slate-300 leading-relaxed">
+                            <p>
+                                Trong giai đoạn <strong class="text-indigo-300">1906–1907</strong>, quá trình phân đoạn "ytterbia" cho thấy đây là hỗn hợp chứa một nguyên tố đất hiếm nặng hơn. <strong class="text-white">Georges Urbain</strong> đã phân tách thành công và đặt tên nguyên tố là <em>Lutecium</em> (sau chuẩn hóa thành <strong class="text-cyan-300">Lutetium</strong>) theo tên La-tinh cổ của Paris — <strong class="text-indigo-300">Lutetia</strong>.
+                            </p>
+                            <p>
+                                Gần như đồng thời, <strong class="text-violet-300">Carl Auer von Welsbach</strong> cũng phân tách được nguyên tố này và đề xuất tên <em>cassiopeium</em> (cùng <em>aldebaranium</em>), trong khi <strong class="text-slate-200">Charles James</strong> cũng thực hiện các công trình tách phân đoạn đất hiếm độc lập vào cùng giai đoạn này.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 p-3.5 rounded-2xl bg-cyan-950/35 border border-cyan-400/25 text-xs text-cyan-200 flex items-center gap-2.5">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-cyan-300 flex-shrink-0"></i>
+                        <span><strong>Lanthanide cuối dãy:</strong> Sự co lanthanide làm Luteti có bán kính ion nhỏ, độ cứng (~9,84 g/cm³ khối lượng riêng) và điểm nóng chảy cao (~1.652 °C) nổi bật trong dãy lanthanide.</span>
+                    </div>
+                </div>
+
+                <!-- Tính chất vật lý & hóa học chuẩn -->
+                <div class="lg:col-span-6 rounded-3xl glass-card border border-slate-800 hover:border-violet-400/40 p-6 sm:p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center text-violet-400">
+                                <i data-lucide="layers" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Tính Chất Vật Lý &amp; Hóa Học</h2>
+                                <p class="text-xs font-mono text-slate-400">Lanthanide / Khối f · Chu kỳ 6 • Cứng &amp; nặng nhất dãy Ln</p>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2.5 text-sm">
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Số nguyên tử &amp; Nguyên tử khối</span>
+                                <span class="font-mono font-bold text-indigo-300">Z = 71 • ~174,967 u</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Cấu hình electron</span>
+                                <span class="font-mono font-bold text-cyan-300">[Xe] 4f¹⁴ 5d¹ 6s² (2,8,18,32,9,2)</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Khối lượng riêng • Nóng chảy / Sôi</span>
+                                <span class="font-mono font-bold text-indigo-300">~9,84 g/cm³ • ~1.652 / ~3.402 °C</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Đồng vị tự nhiên</span>
+                                <span class="font-mono font-bold text-violet-300">¹⁷⁵Lu (~97,41% bền) &amp; ¹⁷⁶Lu (~2,59% β⁻)</span>
+                            </li>
+                            <li class="flex justify-between py-2">
+                                <span class="text-slate-400">Trạng thái hóa trị &amp; quang phổ</span>
+                                <span class="font-semibold text-slate-200 text-right">Kim loại Lu (4f¹⁴ 5d¹ 6s²); Lu³⁺ (4f¹⁴) nghịch từ; LSO/LYSO (Lu₂SiO₅:Ce) ~420 nm</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-5 pt-3 border-t border-slate-800 text-xs text-slate-400 flex items-center justify-between font-mono">
+                        <span>Lanthanide / Khối f • Chu kỳ 6</span>
+                        <span class="text-cyan-300">Dải phổ khảo sát: 380 – 650 nm</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab so sánh trạng thái & ứng dụng + Biểu đồ phổ / phát quang nhấp nháy (380–650 nm) -->
+            <div class="rounded-3xl glass-card border border-indigo-500/30 p-6 sm:p-8 shadow-lu71-scint space-y-8">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-indigo-400">So sánh trạng thái &amp; phổ phát quang / quang học</span>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">
+                            Lu³⁺ (4f¹⁴), Kim Loại Lu (4f¹⁴ 5d¹ 6s²) &amp; LSO/LYSO (Lu₂SiO₅:Ce)
+                        </h3>
+                    </div>
+
+                    <div class="inline-flex flex-wrap rounded-2xl bg-slate-950 p-1.5 border border-slate-800 self-start gap-1">
+                        <button type="button" id="btnLuTabIon"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-cyan-400 text-slate-950 transition-all cursor-pointer">
+                            Lu³⁺ (4f¹⁴)
+                        </button>
+                        <button type="button" id="btnLuTabMetal"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-indigo-300 hover:text-white transition-all cursor-pointer">
+                            Kim loại Lu (4f¹⁴ 5d¹ 6s²)
+                        </button>
+                        <button type="button" id="btnLuTabScint"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-violet-300 hover:text-white transition-all cursor-pointer">
+                            LSO/LYSO (Lu₂SiO₅:Ce)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Cột mô tả trạng thái / ứng dụng -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <span id="luStateSwatch" class="w-6 h-6 rounded-full bg-cyan-300 shadow-[0_0_16px_rgba(34,211,238,0.85)] flex-shrink-0 transition-all"></span>
+                            <span id="luStateBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 font-mono text-xs font-bold">
+                                Lu³⁺ [Xe] 4f¹⁴ • Lớp vỏ 4f đóng, nghịch từ, không có chuyển dịch 4f–4f
+                            </span>
+                        </div>
+
+                        <h4 id="luStateTitle" class="font-display text-xl font-bold text-white">
+                            Ion Lu³⁺ (4f¹⁴) — Cấu Hình Lớp Vỏ Đóng Nghịch Từ
+                        </h4>
+
+                        <p id="luStateDesc" class="text-sm text-slate-300 leading-relaxed">
+                            Khi tạo hợp chất hóa trị +3 phổ biến, luteti mất 3 electron ngoài tạo <strong class="text-cyan-300">Lu³⁺ ([Xe] 4f¹⁴)</strong> với phân lớp 4f đã bão hòa đủ 14 electron. Do không còn electron 4f chưa ghép đôi và không có chuyển dịch <span class="font-mono">4f–4f</span> nội phân lớp, Lu³⁺ thể hiện tính <strong class="text-indigo-300">nghịch từ</strong>.
+                        </p>
+
+                        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-1.5 text-xs font-mono">
+                            <div class="text-slate-400">Đặc điểm quang - từ - nhấp nháy:</div>
+                            <div id="luStateHighlight" class="text-cyan-300 font-bold text-sm">Phân lớp 4f¹⁴ đầy đủ • Nghịch từ • Không có vạch hấp thụ 4f–4f</div>
+                            <div id="luStateNote" class="text-slate-400 font-sans pt-1">
+                                Phân lớp 4f đầy giúp Lu³⁺ khác biệt so với các ion lanthanide có electron 4f chưa ghép đôi; trong tinh thể nhấp nháy LSO/LYSO (Lu₂SiO₅:Ce), tâm phát quang Ce³⁺ phát xạ nhấp nháy mạnh quanh ~420 nm.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Biểu đồ phổ / phát quang vùng 380–650 nm hỗ trợ di chuột hover -->
+                    <div class="lg:col-span-7 rounded-2xl bg-slate-950 border border-slate-800 p-4 sm:p-5 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <div class="text-xs font-mono font-bold text-white">BIỂU ĐỒ PHỔ PHÁT QUANG NHẤP NHÁY &amp; QUANG HỌC (380 – 650 nm)</div>
+                                <div id="luSpecHoverReadout" class="text-[11px] font-mono text-cyan-300 mt-0.5">
+                                    Di chuột (hover) qua biểu đồ để xem bước sóng (nm), màu sắc và giải thích quang/nhấp nháy
+                                </div>
+                            </div>
+                            <span id="luSpecModeTag" class="px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/35 text-cyan-200 font-mono text-[11px] self-start sm:self-auto">
+                                Hấp thụ 4f–4f Lu³⁺ (~0)
+                            </span>
+                        </div>
+                        <canvas id="luSpectrumCanvas" class="w-full h-56 sm:h-64 block cursor-crosshair"></canvas>
+                        <div class="flex flex-wrap justify-between text-[11px] font-mono text-slate-400 pt-1">
+                            <span id="luCurveLegend" class="text-cyan-300 font-bold">● Đường liền: Mức hấp thụ 4f–4f rất thấp của Lu³⁺ ([Xe] 4f¹⁴)</span>
+                            <span class="text-indigo-300">● Di chuột (hover) để xem nm, màu sắc &amp; giải thích</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4 (#lab) — PHÒNG THÍ NGHIỆM TƯƠNG TÁC HAI CHẾ ĐỘ -->
+        <section id="lab" class="scroll-mt-20">
+            <div class="rounded-3xl bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-indigo-950/35 glass-card border border-indigo-500/35 p-6 sm:p-10 shadow-lu71-scint">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div class="max-w-3xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-950/90 border border-indigo-400/40 text-indigo-300 text-xs font-mono mb-2.5">
+                            <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i> PHÒNG THÍ NGHIỆM TƯƠNG TÁC LUTETI (Lu)
+                        </div>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+                            Tinh Thể Nhấp Nháy LSO/LYSO (PET) | Đồng Vị ¹⁷⁷Lu (t½ ~6,647 ngày) &amp; Hệ ¹⁷⁶Lu/¹⁷⁶Hf
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base mt-1.5">
+                            Chuyển đổi giữa <strong class="text-indigo-300">Chế độ A: Tinh thể nhấp nháy LSO/LYSO — PET</strong> (điều chỉnh độ dày tinh thể / hệ số sản lượng ánh sáng <span class="font-mono text-white">5–30 mm</span> và cửa sổ thời gian trùng phùng / thông lượng bức xạ) để quan sát sản lượng ánh sáng nhấp nháy (~420 nm), độ phân giải thời gian trùng phùng (CTR) và hiệu suất phát hiện; và <strong class="text-violet-300">Chế độ B: Đồng vị ¹⁷⁷Lu &amp; Hệ ¹⁷⁶Lu/¹⁷⁶Hf</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Bộ chuyển đổi 2 chế độ phòng thí nghiệm -->
+                    <div class="inline-flex rounded-2xl bg-slate-950 p-1.5 border border-slate-800 self-start">
+                        <button type="button" id="btnLuLabA"
+                            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-indigo-400 text-slate-950 shadow-lu71-scint transition-all cursor-pointer">
+                            Chế độ A: LSO/LYSO — PET
+                        </button>
+                        <button type="button" id="btnLuLabB"
+                            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-violet-300 hover:text-white transition-all cursor-pointer">
+                            Chế độ B: ¹⁷⁷Lu &amp; ¹⁷⁶Lu/¹⁷⁶Hf
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6 items-stretch">
+                    <!-- Cột điều khiển & thông số -->
+                    <div class="lg:col-span-5 flex flex-col justify-between space-y-5">
+
+                        <!-- Bảng điều khiển Chế độ A: Tinh thể nhấp nháy LSO/LYSO — PET -->
+                        <div id="luPetPanel" class="bg-slate-950/90 p-5 rounded-2xl border border-indigo-500/30 space-y-4">
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1.5">
+                                    <label for="luCrystalThickSlider" class="text-sm font-semibold text-white">Độ dày tinh thể LSO/LYSO (5 – 30 mm):</label>
+                                    <span id="luCrystalThickValue" class="text-xl font-mono font-extrabold text-indigo-300">20 mm</span>
+                                </div>
+                                <input type="range" id="luCrystalThickSlider" min="5" max="30" step="1" value="20"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-indigo-400 via-violet-400 to-cyan-300 accent-white">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1.5">
+                                    <label for="luLightYieldSlider" class="text-sm font-semibold text-white">Hệ số sản lượng ánh sáng (10 – 40 k ph/MeV):</label>
+                                    <span id="luLightYieldValue" class="text-xl font-mono font-extrabold text-cyan-300">28 k ph/MeV</span>
+                                </div>
+                                <input type="range" id="luLightYieldSlider" min="10" max="40" step="1" value="28"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-cyan-400 via-indigo-400 to-violet-400 accent-white">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1.5">
+                                    <label for="luCoincWinSlider" class="text-sm font-semibold text-white">Cửa sổ thời gian trùng phùng &amp; thông lượng (2 – 12 ns):</label>
+                                    <span id="luCoincWinValue" class="text-xl font-mono font-extrabold text-violet-300">4,5 ns</span>
+                                </div>
+                                <input type="range" id="luCoincWinSlider" min="2" max="12" step="0.5" value="4.5"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-violet-400 via-indigo-400 to-cyan-300 accent-white">
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-indigo-950/30 border border-indigo-400/25 text-xs text-slate-300 space-y-1.5 font-mono">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Hiệu suất phát hiện &amp; CTR:</span>
+                                    <span id="luPetEffText" class="text-cyan-300 font-bold">~78% dừng • CTR ~210 ps</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Sản lượng nhấp nháy (~420 nm):</span>
+                                    <span id="luPetBgText" class="text-indigo-300 font-bold">~14.300 ph / 511 keV • Cửa sổ 4,5 ns</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bảng điều khiển Chế độ B: Đồng vị ¹⁷⁷Lu & Hệ ¹⁷⁶Lu/¹⁷⁶Hf -->
+                        <div id="luIsoPanel" class="hidden bg-slate-950/90 p-5 rounded-2xl border border-violet-500/35 space-y-5">
+                            <div>
+                                <div class="flex justify-between items-baseline mb-2">
+                                    <label for="luTherapyDaysSlider" class="text-sm font-semibold text-white">Thời gian trôi qua ¹⁷⁷Lu (0 – 28 ngày, t½ ~6,647 ngày):</label>
+                                    <span id="luTherapyDaysValue" class="text-xl font-mono font-extrabold text-violet-300">6,6 ngày</span>
+                                </div>
+                                <input type="range" id="luTherapyDaysSlider" min="0" max="28" step="0.2" value="6.6"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-cyan-400 via-indigo-400 to-violet-400 accent-white">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-baseline mb-2">
+                                    <label for="luGeoRatioSlider" class="text-sm font-semibold text-white">Hoạt độ tương đối / Tỉ số ¹⁷⁶Hf/¹⁷⁶Lu (0,00 – 0,15):</label>
+                                    <span id="luGeoRatioValue" class="text-xl font-mono font-extrabold text-cyan-300">0,040</span>
+                                </div>
+                                <input type="range" id="luGeoRatioSlider" min="0" max="0.15" step="0.005" value="0.040"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-indigo-400 via-cyan-400 to-violet-400 accent-white">
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs space-y-2 font-mono">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Hoạt độ ¹⁷⁷Lu còn lại (t½ ~6,647 ngày):</span>
+                                    <span id="luRemainingActText" class="text-violet-300 font-bold">~50,2% hoạt độ ban đầu</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Tuổi địa chất / Tiến hóa ¹⁷⁶Lu/¹⁷⁶Hf:</span>
+                                    <span id="luGeoAgeText" class="text-cyan-300 font-bold">~1,05 tỉ năm (t½ ~3,7×10¹⁰ yr)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ghi chú khoa học của chế độ hiện tại -->
+                        <div id="lu71LabNoteCard" class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-indigo-300">Nhấp nháy LSO/LYSO trong chụp PET:</strong> Tinh thể chứa luteti (như LSO/LYSO) kết hợp mật độ cao giúp dừng photon 511 keV hiệu quả với phát xạ nhanh quanh ~420 nm, hỗ trợ xác định thời điểm trùng phùng chính xác.
+                        </div>
+                    </div>
+
+                    <!-- Cột Canvas mô phỏng thí nghiệm -->
+                    <div class="lg:col-span-7 flex flex-col">
+                        <div class="relative flex-1 rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden min-h-[380px] sm:min-h-[430px]" id="lu71-lab-canvas-wrapper">
+                            <canvas id="lu71LabCanvas" class="w-full h-full block"></canvas>
+                            <div class="absolute bottom-3 left-3 right-3 flex flex-wrap justify-between items-center gap-2 pointer-events-none bg-slate-950/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-800 text-[11px] font-mono">
+                                <span id="lu71LabLeftTag" class="text-indigo-300">CHẾ ĐỘ A: NHẤP NHÁY PET LSO/LYSO (~420 nm)</span>
+                                <span id="lu71LabRightTag" class="text-cyan-300">SẢN LƯỢNG ÁNH SÁNG, CTR &amp; HIỆU SUẤT PHÁT HIỆN</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5 (#applications) — 4 NHÓM ỨNG DỤNG & BÀI TRẮC NGHIỆM 3 CÂU HỎI -->
+        <section id="applications" class="scroll-mt-20 space-y-16">
+            <!-- 4 nhóm ứng dụng thực tiễn -->
+            <div class="space-y-8">
+                <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                        <span class="w-2 h-8 rounded-full bg-gradient-to-b from-indigo-400 to-violet-400 shadow-lu71-scint"></span>
+                        4 Nhóm Ứng Dụng Tiêu Biểu Của Luteti (Lu)
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                        Tinh thể nhấp nháy PET LSO/LYSO, liệu pháp đồng vị phóng xạ ¹⁷⁷Lu trong y học hạt nhân, định tuổi địa chất ¹⁷⁶Lu/¹⁷⁶Hf, cùng quang học chính xác, laser &amp; xúc tác đặc thù.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="group rounded-2xl glass-card border border-slate-800 hover:border-indigo-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-400 mb-5">
+                            <i data-lucide="scan-line" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">1. Tinh Thể Nhấp Nháy PET LSO/LYSO</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Các tinh thể nhấp nháy chứa luteti như <strong class="text-indigo-300">LSO</strong> và <strong class="text-cyan-300">LYSO</strong> có mật độ cao, thời gian tắt nhanh và phát xạ mạnh quanh <span class="font-mono text-cyan-300">~420 nm</span>, giúp đầu dò PET ghi nhận cặp photon 511 keV với hiệu suất và độ phân giải thời gian cao.
+                        </p>
+                    </div>
+
+                    <div class="group rounded-2xl glass-card border border-slate-800 hover:border-violet-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center text-violet-400 mb-5">
+                            <i data-lucide="activity" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">2. Y Học Hạt Nhân &amp; Liệu Pháp ¹⁷⁷Lu</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Đồng vị phóng xạ <strong class="text-violet-300">¹⁷⁷Lu</strong> (chu kỳ bán rã <span class="font-mono text-cyan-300">~6,647 ngày</span>, phát hạt beta⁻ năng lượng phù hợp cùng tia gamma chẩn đoán) được gắn phối tử nhắm trúng đích trong điều trị ung thư thần kinh nội tiết và tuyến tiền liệt.
+                        </p>
+                    </div>
+
+                    <div class="group rounded-2xl glass-card border border-slate-800 hover:border-cyan-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 mb-5">
+                            <i data-lucide="clock" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">3. Định Tuổi Địa Chất ¹⁷⁶Lu/¹⁷⁶Hf</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Đồng vị tự nhiên <strong class="text-cyan-300">¹⁷⁶Lu</strong> (~2,59%) phân rã β⁻ thành <strong class="text-indigo-300">¹⁷⁶Hf</strong> với chu kỳ bán rã rất dài (<span class="font-mono text-violet-300">~3,7×10¹⁰ năm</span>), là công cụ quan trọng trong địa hóa học và địa niên học để theo dõi tiến hóa lớp vỏ và manti Trái Đất.
+                        </p>
+                    </div>
+
+                    <div class="group rounded-2xl glass-card border border-slate-800 hover:border-indigo-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-400 mb-5">
+                            <i data-lucide="sparkles" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">4. Quang Học Chính Xác, Laser &amp; Xúc Tác</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Nhờ cấu hình lớp vỏ đóng <span class="font-mono text-cyan-300">[Xe] 4f¹⁴</span> của Lu³⁺ và bán kính ion đặc thù, các vật liệu/tinh thể chứa luteti được ứng dụng trong môi trường quang học chính xác, tinh thể rắn laser và xúc tác tổng hợp chọn lọc.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bài trắc nghiệm 3 câu hỏi về Luteti -->
+            <div class="rounded-3xl glass-card border border-slate-800 p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div>
+                        <span class="text-xs font-mono text-indigo-400 uppercase tracking-wider">Trắc nghiệm tương tác</span>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">
+                            Bài Trắc Nghiệm 3 Câu Hỏi Về Nguyên Tố Luteti (Lu - 71)
+                        </h3>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 font-mono text-sm">
+                            Điểm: <span id="lu71QuizScore" class="text-indigo-400 font-bold">0 / 3</span>
+                        </div>
+                        <button type="button" id="resetLu71QuizBtn"
+                            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 transition-colors cursor-pointer">
+                            Làm lại
+                        </button>
+                    </div>
+                </div>
+
+                <div id="lu71QuizContainer" class="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-6">
+                    <!-- Câu hỏi được render bởi JavaScript -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER KHOA HỌC NGẮN GỌN BẰNG TIẾNG VIỆT -->
+    <footer class="relative z-10 border-t border-slate-800/90 bg-slate-950 mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400 font-mono">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-indigo-400 to-cyan-300 animate-pulse"></span>
+                <span>Lu-71 · LUTETIUM (¹⁷⁵Lu ~97,41% • ¹⁷⁶Lu ~2,59%) • LSO/LYSO ~420 nm • ¹⁷⁷Lu &amp; ¹⁷⁶Lu/¹⁷⁶Hf</span>
+            </div>
+            <div class="text-slate-500 text-center sm:text-right">
+                Z = 71 • ~174,967 u • [Xe] 4f¹⁴ 5d¹ 6s² • ~9,84 g/cm³ • Nóng chảy ~1.652 °C / Sôi ~3.402 °C
+            </div>
+        </div>
+    </footer>
+
+    <!-- MÃ JAVASCRIPT TƯƠNG TÁC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+
+            // =========================================================================
+            // 1. THẺ TUẦN HOÀN TƯƠNG TÁC Lu - 71
+            // Chế độ A: "Tinh thể nhấp nháy LSO/LYSO & Quang học"
+            // Chế độ B: "Y học hạt nhân ¹⁷⁷Lu & Định tuổi ¹⁷⁶Lu/¹⁷⁶Hf"
+            // =========================================================================
+            const lu71PeriodicCard = document.getElementById('lu71PeriodicCard');
+            const cardZ71 = document.getElementById('cardZ71');
+            const cardModeBadge71 = document.getElementById('cardModeBadge71');
+            const cardSymbolLu71 = document.getElementById('cardSymbolLu71');
+            const cardSub71 = document.getElementById('cardSub71');
+            const cardMeta71 = document.getElementById('cardMeta71');
+            let isScintPetCard = true;
+
+            function toggleLu71CardMode() {
+                isScintPetCard = !isScintPetCard;
+                if (isScintPetCard) {
+                    lu71PeriodicCard.className = 'relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl glass-card border-2 border-indigo-400/65 shadow-lu71-scint transition-all duration-500 hover:scale-[1.02]';
+                    cardZ71.className = 'font-mono text-4xl font-extrabold text-indigo-300 transition-colors';
+                    cardModeBadge71.className = 'inline-block px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 font-mono text-xs border border-indigo-400/40 transition-all';
+                    cardModeBadge71.textContent = 'Tinh thể nhấp nháy LSO/LYSO & Quang học';
+                    cardSymbolLu71.className = 'font-display text-8xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-indigo-200 to-cyan-300 drop-shadow-[0_0_20px_rgba(129,140,248,0.65)] transition-all duration-500';
+                    cardSub71.className = 'text-xs font-mono text-cyan-300 mt-1.5';
+                    cardSub71.textContent = 'LSO/LYSO phát xạ Ce³⁺ ~420 nm • Mật độ cao ~9,84 g/cm³';
+                    cardMeta71.className = 'text-indigo-300 font-bold text-sm';
+                    cardMeta71.textContent = 'LSO/LYSO • ¹⁷⁵Lu ~97,41%';
+                } else {
+                    lu71PeriodicCard.className = 'relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl glass-card border-2 border-violet-400/65 shadow-lu71-nuc transition-all duration-500 hover:scale-[1.02]';
+                    cardZ71.className = 'font-mono text-4xl font-extrabold text-violet-300 transition-colors';
+                    cardModeBadge71.className = 'inline-block px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-200 font-mono text-xs border border-violet-400/40 transition-all';
+                    cardModeBadge71.textContent = 'Y học hạt nhân ¹⁷⁷Lu & Định tuổi ¹⁷⁶Lu/¹⁷⁶Hf';
+                    cardSymbolLu71.className = 'font-display text-8xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-violet-200 to-cyan-300 drop-shadow-[0_0_20px_rgba(167,139,250,0.65)] transition-all duration-500';
+                    cardSub71.className = 'text-xs font-mono text-violet-300 mt-1.5';
+                    cardSub71.textContent = '¹⁷⁷Lu (t½ ~6,647 ngày) • ¹⁷⁶Lu/¹⁷⁶Hf (t½ ~3,7×10¹⁰ yr)';
+                    cardMeta71.className = 'text-violet-300 font-bold text-sm';
+                    cardMeta71.textContent = '¹⁷⁷Lu & ¹⁷⁶Lu/¹⁷⁶Hf • Lu³⁺';
+                }
+            }
+
+            lu71PeriodicCard.addEventListener('click', toggleLu71CardMode);
+            lu71PeriodicCard.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleLu71CardMode();
+                }
+            });
+
+
+            // =========================================================================
+            // 2. MÔ HÌNH NGUYÊN TỬ ¹⁷⁵Lu (71p + 104n, 6 LỚP VỎ K:2, L:8, M:18, N:32, O:9, P:2)
+            // =========================================================================
+            const atomCanvas = document.getElementById('lu71AtomCanvas');
+            const aCtx = atomCanvas.getContext('2d');
+            const atomWrapper = document.getElementById('lu71-atom-wrapper');
+
+            const lu71BurstBtn = document.getElementById('lu71BurstBtn');
+            const lu71PlayPauseBtn = document.getElementById('lu71PlayPauseBtn');
+            const lu71PlayPauseIcon = document.getElementById('lu71PlayPauseIcon');
+            const lu71PlayPauseText = document.getElementById('lu71PlayPauseText');
+            const lu71SpeedSlider = document.getElementById('lu71SpeedSlider');
+            const lu71SpeedValue = document.getElementById('lu71SpeedValue');
+            const toggleLu71OrbitsBtn = document.getElementById('toggleLu71OrbitsBtn');
+            const toggleLu71OrbitsKnob = document.getElementById('toggleLu71OrbitsKnob');
+            const toggleLu71ValenceBtn = document.getElementById('toggleLu71ValenceBtn');
+            const toggleLu71ValenceKnob = document.getElementById('toggleLu71ValenceKnob');
+            const toggleLu713DBtn = document.getElementById('toggleLu713DBtn');
+            const lu71ValenceHud = document.getElementById('lu71ValenceHud');
+            const lu71ShellDetail = document.getElementById('lu71ShellDetail');
+
+            let lu71AtomPlaying = true;
+            let lu71Speed = 1.0;
+            let showLu71Orbits = true;
+            let showLu71Valence = true;
+            let lu71Is3D = true;
+            let lastLu71AtomTs = 0;
+            let lu71SimTime = 0;
+            let highlightedLuShell = 'N';
+
+            // Phân bố electron Luteti (Z = 71): K:2, L:8, M:18, N:32 (gồm 4f14), O:9 (gồm 5d1), P:2 (6s2) = 71
+            const lu71Shells = [
+                { name: 'K', count: 2,  radiusRatio: 0.16, speed: 2.50, tiltY: 0.44, angle: 0.20 },
+                { name: 'L', count: 8,  radiusRatio: 0.30, speed: 2.00, tiltY: 0.44, angle: -0.32 },
+                { name: 'M', count: 18, radiusRatio: 0.45, speed: 1.60, tiltY: 0.44, angle: 0.44 },
+                { name: 'N', count: 32, radiusRatio: 0.61, speed: 1.25, tiltY: 0.44, angle: -0.22 },
+                { name: 'O', count: 9,  radiusRatio: 0.77, speed: 0.98, tiltY: 0.44, angle: 0.35 },
+                { name: 'P', count: 2,  radiusRatio: 0.91, speed: 0.78, tiltY: 0.44, angle: -0.15 }
+            ];
+
+            const luShellInfoMap = {
+                K: '<strong class="text-indigo-300 font-mono">Lớp K (n=1 • 2 e⁻ — 1s²):</strong> Lớp vỏ sát hạt nhân ¹⁷⁵Lu (+71 proton) đã bão hòa đủ 2 electron.',
+                L: '<strong class="text-indigo-300 font-mono">Lớp L (n=2 • 8 e⁻ — 2s² 2p⁶):</strong> Lớp vỏ bão hòa bền vững bên trong.',
+                M: '<strong class="text-indigo-300 font-mono">Lớp M (n=3 • 18 e⁻ — 3s² 3p⁶ 3d¹⁰):</strong> Lớp vỏ bão hòa đầy đủ 18 electron.',
+                N: '<strong class="text-violet-300 font-mono">Lớp N (n=4 • 32 e⁻ — Phân lớp 4f¹⁴ đầy đủ):</strong> Phân lớp 4f của Luteti đã bão hòa đủ 14 electron; khi mất 3 electron để tạo <span class="font-mono text-cyan-300">Lu³⁺ ([Xe] 4f¹⁴)</span>, ion có cấu hình lớp vỏ đóng nghịch từ.',
+                O: '<strong class="text-indigo-300 font-mono">Lớp O (n=5 • 9 e⁻ — 5s² 5p⁶ 5d¹):</strong> Chứa electron hóa trị đặc trưng <span class="font-mono text-cyan-300">5d¹</span> giúp phân biệt Luteti ở cuối dãy lanthanide và đóng vai trò hóa trị cùng cặp <span class="font-mono text-indigo-300">6s²</span>.',
+                P: '<strong class="text-cyan-300 font-mono">Lớp P (n=6 • 2 e⁻ — 6s²):</strong> Hai electron hóa trị lớp ngoài cùng tham gia liên kết kim loại và hóa trị +3 (cùng 5d¹) trong hợp chất Lu³⁺.'
+            };
+
+            document.querySelectorAll('.lu-shell-btn').forEach(btn => {
+                const key = btn.getAttribute('data-lu-shell');
+                const selectShell = () => {
+                    highlightedLuShell = key;
+                    if (luShellInfoMap[key]) {
+                        lu71ShellDetail.innerHTML = luShellInfoMap[key];
+                    }
+                };
+                btn.addEventListener('click', selectShell);
+                btn.addEventListener('mouseenter', selectShell);
+            });
+
+            // Hạt nhân Lu-175: 71 proton + 104 neutron = 175 nucleon
+            const lu71Nucleons = [];
+            const totalLu71Nucleons = 175;
+            for (let i = 0; i < totalLu71Nucleons; i++) {
+                const phi = Math.acos(1 - 2 * (i + 0.5) / totalLu71Nucleons);
+                const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+                const rLayer = Math.cbrt((i + 1) / totalLu71Nucleons);
+                lu71Nucleons.push({
+                    x: Math.sin(phi) * Math.cos(theta) * rLayer,
+                    y: Math.sin(phi) * Math.sin(theta) * rLayer,
+                    z: Math.cos(phi) * rLayer,
+                    isProton: i < 71,
+                    phase: i * 0.61
+                });
+            }
+            for (let i = lu71Nucleons.length - 1; i > 0; i--) {
+                const j = (i * 71 + 19) % (i + 1);
+                const tmp = lu71Nucleons[i].isProton;
+                lu71Nucleons[i].isProton = lu71Nucleons[j].isProton;
+                lu71Nucleons[j].isProton = tmp;
+            }
+
+            const lu71Pulses = [];
+
+            function spawnPhotonBurst(count = 14) {
+                const dpr = window.devicePixelRatio || 1;
+                const width = atomCanvas.width / dpr;
+                const height = atomCanvas.height / dpr;
+                const cx = width / 2;
+                const cy = height / 2;
+                const maxR = Math.min(width, height) * 0.45;
+                for (let k = 0; k < count; k++) {
+                    const ang = (k / count) * Math.PI * 2 + Math.random() * 0.25;
+                    lu71Pulses.push({
+                        x: cx + Math.cos(ang) * maxR * 0.77,
+                        y: cy + Math.sin(ang) * maxR * 0.77 * (lu71Is3D ? 0.44 : 1),
+                        vx: Math.cos(ang) * 165,
+                        vy: Math.sin(ang) * 165,
+                        angle: ang,
+                        life: 1.0,
+                        phase: k * 0.4,
+                        isCyan: k % 2 === 0
+                    });
+                }
+            }
+
+            lu71BurstBtn.addEventListener('click', () => spawnPhotonBurst(16));
+
+            function resizeLu71AtomCanvas() {
+                const rect = atomWrapper.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                atomCanvas.width = rect.width * dpr;
+                atomCanvas.height = rect.height * dpr;
+                aCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', resizeLu71AtomCanvas);
+            resizeLu71AtomCanvas();
+
+            lu71PlayPauseBtn.addEventListener('click', () => {
+                lu71AtomPlaying = !lu71AtomPlaying;
+                lu71PlayPauseIcon.setAttribute('data-lucide', lu71AtomPlaying ? 'pause' : 'play');
+                lu71PlayPauseText.textContent = lu71AtomPlaying ? 'Tạm dừng' : 'Tiếp tục';
+                if (window.lucide) window.lucide.createIcons();
+            });
+
+            lu71SpeedSlider.addEventListener('input', (e) => {
+                lu71Speed = parseFloat(e.target.value);
+                lu71SpeedValue.textContent = lu71Speed.toFixed(1) + 'x';
+            });
+
+            toggleLu71OrbitsBtn.addEventListener('click', () => {
+                showLu71Orbits = !showLu71Orbits;
+                toggleLu71OrbitsBtn.setAttribute('aria-pressed', showLu71Orbits);
+                toggleLu71OrbitsBtn.classList.toggle('bg-indigo-400', showLu71Orbits);
+                toggleLu71OrbitsBtn.classList.toggle('bg-slate-700', !showLu71Orbits);
+                toggleLu71OrbitsKnob.classList.toggle('translate-x-5', showLu71Orbits);
+                toggleLu71OrbitsKnob.classList.toggle('translate-x-0', !showLu71Orbits);
+            });
+
+            toggleLu71ValenceBtn.addEventListener('click', () => {
+                showLu71Valence = !showLu71Valence;
+                toggleLu71ValenceBtn.setAttribute('aria-pressed', showLu71Valence);
+                toggleLu71ValenceBtn.classList.toggle('bg-cyan-400', showLu71Valence);
+                toggleLu71ValenceBtn.classList.toggle('bg-slate-700', !showLu71Valence);
+                toggleLu71ValenceKnob.classList.toggle('translate-x-5', showLu71Valence);
+                toggleLu71ValenceKnob.classList.toggle('translate-x-0', !showLu71Valence);
+                lu71ValenceHud.textContent = showLu71Valence
+                    ? '4f¹⁴ ĐẦY & 5d¹ HÓA TRỊ • XUNG NHẤP NHÁY: ĐANG BẬT'
+                    : '4f¹⁴ ĐẦY & 5d¹ HÓA TRỊ • XUNG NHẤP NHÁY: ĐÃ TẮT';
+                lu71ValenceHud.className = showLu71Valence ? 'text-cyan-300' : 'text-slate-500';
+            });
+
+            toggleLu713DBtn.addEventListener('click', () => {
+                lu71Is3D = !lu71Is3D;
+                toggleLu713DBtn.textContent = lu71Is3D ? 'Phép chiếu: 3D' : 'Phép chiếu: 2D';
+            });
+
+            function renderLu71Atom(timestamp) {
+                if (!lastLu71AtomTs) lastLu71AtomTs = timestamp;
+                const dt = Math.min(0.05, (timestamp - lastLu71AtomTs) / 1000);
+                lastLu71AtomTs = timestamp;
+                if (lu71AtomPlaying) {
+                    lu71SimTime += dt * lu71Speed;
+                }
+
+                const dpr = window.devicePixelRatio || 1;
+                const width = atomCanvas.width / dpr;
+                const height = atomCanvas.height / dpr;
+                const cx = width / 2;
+                const cy = height / 2;
+                const maxR = Math.min(width, height) * 0.45;
+
+                aCtx.clearRect(0, 0, width, height);
+
+                // Hiệu ứng xung nhấp nháy & hóa trị cho phân lớp 4f¹⁴ đầy đủ và electron hóa trị đặc trưng 5d¹ (cùng 6s²)
+                if (showLu71Valence) {
+                    const pulse = 0.85 + 0.15 * Math.sin(timestamp * 0.0037);
+                    const aura = aCtx.createRadialGradient(cx, cy, 8, cx, cy, maxR * 0.95);
+                    aura.addColorStop(0, `rgba(129, 140, 248, ${0.18 * pulse})`);
+                    aura.addColorStop(0.58, `rgba(34, 211, 238, ${0.12 * pulse})`);
+                    aura.addColorStop(1, 'rgba(2, 6, 23, 0)');
+                    aCtx.fillStyle = aura;
+                    aCtx.fillRect(0, 0, width, height);
+
+                    if (lu71AtomPlaying && Math.random() < 0.09 * Math.min(2, lu71Speed)) {
+                        const ang = Math.random() * Math.PI * 2;
+                        lu71Pulses.push({
+                            x: cx + Math.cos(ang) * maxR * 0.85,
+                            y: cy + Math.sin(ang) * maxR * 0.85 * (lu71Is3D ? 0.44 : 1),
+                            vx: Math.cos(ang) * 140,
+                            vy: Math.sin(ang) * 140,
+                            angle: ang,
+                            life: 1.0,
+                            phase: 0,
+                            isCyan: Math.random() > 0.45
+                        });
+                    }
+                }
+
+                for (let i = lu71Pulses.length - 1; i >= 0; i--) {
+                    const p = lu71Pulses[i];
+                    if (lu71AtomPlaying) {
+                        p.x += p.vx * dt;
+                        p.y += p.vy * dt;
+                        p.life -= dt * 0.95;
+                        p.phase += dt * 22;
+                    }
+                    if (p.life <= 0) {
+                        lu71Pulses.splice(i, 1);
+                        continue;
+                    }
+
+                    aCtx.save();
+                    aCtx.translate(p.x, p.y);
+                    aCtx.rotate(p.angle);
+                    aCtx.beginPath();
+                    for (let wx = -12; wx <= 12; wx += 2) {
+                        const wy = Math.sin(wx * 0.45 - p.phase) * 3.5;
+                        if (wx === -12) aCtx.moveTo(wx, wy);
+                        else aCtx.lineTo(wx, wy);
+                    }
+                    aCtx.strokeStyle = p.isCyan
+                        ? `rgba(34, 211, 238, ${p.life})`
+                        : `rgba(129, 140, 248, ${p.life})`;
+                    aCtx.lineWidth = 2;
+                    aCtx.shadowBlur = 10;
+                    aCtx.shadowColor = p.isCyan ? '#22d3ee' : '#818cf8';
+                    aCtx.stroke();
+                    aCtx.restore();
+                }
+
+                const drawList = [];
+
+                lu71Shells.forEach((shell, sIdx) => {
+                    const r = maxR * shell.radiusRatio;
+                    const tiltY = lu71Is3D ? shell.tiltY : 1.0;
+                    const rot = lu71Is3D ? shell.angle : 0;
+                    const isSelectedShell = shell.name === highlightedLuShell;
+
+                    if (showLu71Orbits) {
+                        aCtx.save();
+                        aCtx.translate(cx, cy);
+                        aCtx.rotate(rot);
+                        aCtx.scale(1, tiltY);
+                        aCtx.beginPath();
+                        aCtx.arc(0, 0, r, 0, Math.PI * 2);
+                        if (isSelectedShell) {
+                            aCtx.strokeStyle = 'rgba(34, 211, 238, 0.65)';
+                            aCtx.lineWidth = 2.2;
+                        } else if (sIdx === 4) {
+                            aCtx.strokeStyle = 'rgba(34, 211, 238, 0.42)';
+                            aCtx.lineWidth = 1.6;
+                        } else if (sIdx === 3) {
+                            aCtx.strokeStyle = 'rgba(167, 139, 250, 0.34)';
+                            aCtx.lineWidth = 1.4;
+                        } else {
+                            aCtx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+                            aCtx.lineWidth = 1;
+                        }
+                        aCtx.stroke();
+                        aCtx.restore();
+                    }
+
+                    const dir = sIdx % 2 === 0 ? 1 : -1;
+                    for (let e = 0; e < shell.count; e++) {
+                        const baseAngle = (e / shell.count) * Math.PI * 2;
+                        const theta = baseAngle + lu71SimTime * shell.speed * dir;
+
+                        const lx = Math.cos(theta) * r;
+                        const ly = Math.sin(theta) * r * tiltY;
+                        const rx = lx * Math.cos(rot) - ly * Math.sin(rot);
+                        const ry = lx * Math.sin(rot) + ly * Math.cos(rot);
+                        const zDepth = lu71Is3D ? Math.sin(theta) * r : 4;
+
+                        // Electron hóa trị đặc trưng 5d¹ trên lớp O (sIdx === 4 && e === 0), 2 electron 6s² trên lớp P (sIdx === 5), và 14 electron 4f¹⁴ trên lớp N (sIdx === 3 && e < 14)
+                        const is5d1 = sIdx === 4 && e === 0;
+                        const is6s2 = sIdx === 5;
+                        const is4f14 = sIdx === 3 && e < 14;
+
+                        drawList.push({
+                            type: 'electron',
+                            x: cx + rx,
+                            y: cy + ry,
+                            z: zDepth,
+                            is5d1,
+                            is6s2,
+                            is4f14,
+                            isSelectedShell
+                        });
+                    }
+                });
+
+                // Hạt nhân Lu-175 dao động nhiệt nhẹ tại tâm
+                const vibAmp = lu71AtomPlaying ? 1.1 : 0;
+                const nVibX = Math.sin(timestamp * 0.025) * vibAmp;
+                const nVibY = Math.cos(timestamp * 0.030) * vibAmp;
+                drawList.push({
+                    type: 'nucleus',
+                    x: cx + nVibX,
+                    y: cy + nVibY,
+                    z: 0,
+                    radius: Math.max(15, maxR * 0.095)
+                });
+
+                drawList.sort((a, b) => a.z - b.z);
+
+                drawList.forEach(item => {
+                    if (item.type === 'nucleus') {
+                        const nGlow = aCtx.createRadialGradient(item.x, item.y, 2, item.x, item.y, item.radius * 2.2);
+                        nGlow.addColorStop(0, 'rgba(129, 140, 248, 0.50)');
+                        nGlow.addColorStop(0.55, 'rgba(34, 211, 238, 0.22)');
+                        nGlow.addColorStop(1, 'rgba(2, 6, 23, 0)');
+                        aCtx.fillStyle = nGlow;
+                        aCtx.beginPath();
+                        aCtx.arc(item.x, item.y, item.radius * 2.2, 0, Math.PI * 2);
+                        aCtx.fill();
+
+                        const rotNuc = lu71SimTime * 0.5;
+                        const sortedNuc = lu71Nucleons.map(n => {
+                            const nx = n.x * Math.cos(rotNuc) - n.z * Math.sin(rotNuc);
+                            const nz = n.x * Math.sin(rotNuc) + n.z * Math.cos(rotNuc);
+                            return { ...n, rx: nx, rz: nz };
+                        }).sort((a, b) => a.rz - b.rz);
+
+                        sortedNuc.forEach(n => {
+                            const jx = Math.sin(timestamp * 0.02 + n.phase) * (vibAmp * 0.45);
+                            const jy = Math.cos(timestamp * 0.023 + n.phase) * (vibAmp * 0.45);
+                            const px = item.x + n.rx * item.radius + jx;
+                            const py = item.y + n.y * item.radius + jy;
+                            const pSize = Math.max(2.1, item.radius * 0.20);
+
+                            aCtx.beginPath();
+                            aCtx.arc(px, py, pSize, 0, Math.PI * 2);
+                            if (n.isProton) {
+                                aCtx.fillStyle = n.rz > 0 ? '#818cf8' : '#4f46e5';
+                            } else {
+                                aCtx.fillStyle = n.rz > 0 ? '#e2e8f0' : '#64748b';
+                            }
+                            aCtx.fill();
+                        });
+                    } else {
+                        const scale = lu71Is3D ? (1 + (item.z / maxR) * 0.20) : 1;
+                        const highlight = (showLu71Valence && (item.is5d1 || item.is6s2 || item.is4f14)) || item.isSelectedShell;
+                        const eRad = Math.max(2.3, ((item.is5d1 || item.is6s2) ? 4.7 : (highlight ? 3.8 : 2.9)) * scale);
+
+                        if ((item.is5d1 || item.is6s2) && showLu71Valence) {
+                            aCtx.shadowBlur = 16;
+                            aCtx.shadowColor = '#22d3ee';
+                            aCtx.fillStyle = '#a5f3fc';
+                        } else if (highlight) {
+                            aCtx.shadowBlur = 11;
+                            aCtx.shadowColor = '#a78bfa';
+                            aCtx.fillStyle = '#ddd6fe';
+                        } else {
+                            aCtx.shadowBlur = 5;
+                            aCtx.shadowColor = '#a5b4fc';
+                            aCtx.fillStyle = '#e0e7ff';
+                        }
+
+                        aCtx.beginPath();
+                        aCtx.arc(item.x, item.y, eRad, 0, Math.PI * 2);
+                        aCtx.fill();
+                        aCtx.shadowBlur = 0;
+                    }
+                });
+
+                requestAnimationFrame(renderLu71Atom);
+            }
+            requestAnimationFrame(renderLu71Atom);
+
+
+            // =========================================================================
+            // 3. TAB SO SÁNH ("Lu³⁺ (4f¹⁴)", "Kim loại Lu (4f¹⁴ 5d¹ 6s²)", "LSO/LYSO (Lu₂SiO₅:Ce)")
+            // & BIỂU ĐỒ PHỔ / PHÁT QUANG (380–650 nm)
+            // =========================================================================
+            const btnLuTabIon = document.getElementById('btnLuTabIon');
+            const btnLuTabMetal = document.getElementById('btnLuTabMetal');
+            const btnLuTabScint = document.getElementById('btnLuTabScint');
+
+            const luStateSwatch = document.getElementById('luStateSwatch');
+            const luStateBadge = document.getElementById('luStateBadge');
+            const luStateTitle = document.getElementById('luStateTitle');
+            const luStateDesc = document.getElementById('luStateDesc');
+            const luStateHighlight = document.getElementById('luStateHighlight');
+            const luStateNote = document.getElementById('luStateNote');
+            const luSpecHoverReadout = document.getElementById('luSpecHoverReadout');
+            const luSpecModeTag = document.getElementById('luSpecModeTag');
+            const luCurveLegend = document.getElementById('luCurveLegend');
+            const luSpecCanvas = document.getElementById('luSpectrumCanvas');
+            const sCtx = luSpecCanvas.getContext('2d');
+
+            let activeLuTab = 'ion'; // 'ion' | 'metal' | 'scint'
+            let luHoverWl = 420;
+
+            function syncLuTabs() {
+                btnLuTabIon.className = activeLuTab === 'ion'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-cyan-400 text-slate-950 transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-cyan-300 hover:text-white transition-all cursor-pointer';
+
+                btnLuTabMetal.className = activeLuTab === 'metal'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-indigo-400 text-slate-950 transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-indigo-300 hover:text-white transition-all cursor-pointer';
+
+                btnLuTabScint.className = activeLuTab === 'scint'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-violet-400 text-slate-950 transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-violet-300 hover:text-white transition-all cursor-pointer';
+            }
+
+            btnLuTabIon.addEventListener('click', () => {
+                activeLuTab = 'ion';
+                syncLuTabs();
+                luStateSwatch.className = 'w-6 h-6 rounded-full bg-cyan-300 shadow-[0_0_16px_rgba(34,211,238,0.85)] flex-shrink-0 transition-all';
+                luStateBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 font-mono text-xs font-bold';
+                luStateBadge.textContent = 'Lu³⁺ (4f¹⁴) • Lớp vỏ 4f đóng, nghịch từ, không có chuyển dịch 4f–4f';
+                luStateTitle.textContent = 'Ion Lu³⁺ (4f¹⁴) — Cấu Hình Lớp Vỏ Đóng Nghịch Từ';
+                luStateDesc.innerHTML = 'Khi tạo hợp chất hóa trị +3 phổ biến, luteti mất 3 electron ngoài tạo <strong class="text-cyan-300">Lu³⁺ ([Xe] 4f¹⁴)</strong> với phân lớp 4f đã bão hòa đủ 14 electron. Do không còn electron 4f chưa ghép đôi và không có chuyển dịch <span class="font-mono">4f–4f</span> nội phân lớp, Lu³⁺ thể hiện tính <strong class="text-indigo-300">nghịch từ</strong>.';
+                luStateHighlight.textContent = 'Phân lớp 4f¹⁴ đầy đủ • Nghịch từ • Không có vạch hấp thụ 4f–4f';
+                luStateNote.textContent = 'Phân lớp 4f đầy giúp Lu³⁺ khác biệt so với các ion lanthanide có electron 4f chưa ghép đôi; trong tinh thể nhấp nháy LSO/LYSO (Lu₂SiO₅:Ce), tâm phát quang Ce³⁺ phát xạ nhấp nháy mạnh quanh ~420 nm.';
+                luSpecModeTag.textContent = 'Hấp thụ 4f–4f Lu³⁺ (~0)';
+                luCurveLegend.textContent = '● Đường liền: Mức hấp thụ 4f–4f rất thấp của Lu³⁺ ([Xe] 4f¹⁴)';
+                luCurveLegend.className = 'text-cyan-300 font-bold';
+                drawLuSpectrumChart();
+            });
+
+            btnLuTabMetal.addEventListener('click', () => {
+                activeLuTab = 'metal';
+                syncLuTabs();
+                luStateSwatch.className = 'w-6 h-6 rounded-full bg-indigo-400 shadow-[0_0_16px_rgba(129,140,248,0.85)] flex-shrink-0 transition-all';
+                luStateBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/40 text-indigo-200 font-mono text-xs font-bold';
+                luStateBadge.textContent = 'Kim loại Lu (4f¹⁴ 5d¹ 6s²) • Cứng & nặng nhất lanthanide (~9,84 g/cm³)';
+                luStateTitle.textContent = 'Kim Loại Lu (4f¹⁴ 5d¹ 6s²) — Ánh Kim Bạc & Khối Lượng Riêng Cao Nhất Lanthanide';
+                luStateDesc.innerHTML = 'Luteti kim loại <strong class="text-indigo-300">Lu⁰ ([Xe] 4f¹⁴ 5d¹ 6s²)</strong> có ánh kim trắng bạc, là nguyên tố cứng nhất và nặng nhất trong dãy lanthanide với khối lượng riêng <strong class="font-mono text-cyan-300">~9,84 g/cm³</strong> và nhiệt độ nóng chảy cao <strong class="font-mono text-violet-300">~1.652 °C</strong>.';
+                luStateHighlight.textContent = 'Cấu hình [Xe] 4f¹⁴ 5d¹ 6s² • Khối lượng riêng ~9,84 g/cm³ • Nóng chảy ~1.652 °C';
+                luStateNote.textContent = 'Sự kết hợp giữa phân lớp 4f¹⁴ bão hòa và electron hóa trị 5d¹/6s² tạo nên tính chất cơ-lý đặc thù của kim loại luteti.';
+                luSpecModeTag.textContent = 'Phản xạ kim loại Lu (380–650 nm)';
+                luCurveLegend.textContent = '● Đường liền: Hệ số phản xạ quang học tương đối của kim loại Lu';
+                luCurveLegend.className = 'text-indigo-300 font-bold';
+                drawLuSpectrumChart();
+            });
+
+            btnLuTabScint.addEventListener('click', () => {
+                activeLuTab = 'scint';
+                syncLuTabs();
+                luStateSwatch.className = 'w-6 h-6 rounded-full bg-violet-400 shadow-[0_0_16px_rgba(167,139,250,0.85)] flex-shrink-0 transition-all';
+                luStateBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-500/15 border border-violet-400/40 text-violet-200 font-mono text-xs font-bold';
+                luStateBadge.textContent = 'LSO/LYSO (Lu₂SiO₅:Ce) • Phát xạ nhấp nháy Ce³⁺ đỉnh ~420 nm';
+                luStateTitle.textContent = 'LSO/LYSO (Lu₂SiO₅:Ce) — Phát Xạ Nhấp Nháy Ce³⁺ Quanh ~420 nm Cho PET';
+                luStateDesc.innerHTML = 'Trong máy chụp PET, tinh thể nhấp nháy <strong class="text-indigo-300">LSO/LYSO (Lu₂SiO₅:Ce)</strong> hấp thụ tia gamma 511 keV nhờ mật độ cao và kích hoạt chuyển dịch phát quang của tâm <strong class="text-cyan-300">Ce³⁺</strong> với đỉnh phát xạ nhanh quanh <strong class="text-violet-300">~420 nm</strong>.';
+                luStateHighlight.textContent = 'Đỉnh phát xạ nhấp nháy Ce³⁺ ~420 nm • Tắt nhanh cho chụp PET trùng phùng';
+                luStateNote.textContent = 'Ánh sáng nhấp nháy ~420 nm khớp hiệu quả với phổ nhạy của cảm biến quang PMT/SiPM, cho độ phân giải thời gian tốt.';
+                luSpecModeTag.textContent = 'Phát quang Ce³⁺ ~420 nm';
+                luCurveLegend.textContent = '● Đường liền: Cường độ phát xạ nhấp nháy Ce³⁺ trong LSO/LYSO (đỉnh ~420 nm)';
+                luCurveLegend.className = 'text-violet-300 font-bold';
+                drawLuSpectrumChart();
+            });
+
+            function getLuColorName(wl) {
+                if (wl < 400) return 'Tử ngoại gần / Tím đậm';
+                if (wl < 450) return 'Tím / Xanh tím (~420 nm)';
+                if (wl < 495) return 'Xanh lam';
+                if (wl < 570) return 'Xanh lục';
+                if (wl < 590) return 'Vàng';
+                if (wl < 625) return 'Cam';
+                return 'Đỏ';
+            }
+
+            function getLuSpectralCurve(wl) {
+                if (activeLuTab === 'metal') {
+                    return Math.min(1, 0.76 + 0.08 * Math.sin((wl - 380) * 0.011));
+                } else if (activeLuTab === 'ion') {
+                    return 0.04 + 0.015 * Math.cos((wl - 500) * 0.02);
+                } else {
+                    // Phát xạ nhấp nháy Ce3+ trong LSO/LYSO: đỉnh rõ rệt quanh ~420 nm
+                    return Math.min(1, 0.06 + 0.90 * Math.exp(-Math.pow((wl - 420) / 34, 2)));
+                }
+            }
+
+            function drawLuSpectrumChart() {
+                const dpr = window.devicePixelRatio || 1;
+                const rect = luSpecCanvas.getBoundingClientRect();
+                const width = rect.width || luSpecCanvas.parentElement.clientWidth - 32;
+                const height = rect.height || 240;
+                luSpecCanvas.width = width * dpr;
+                luSpecCanvas.height = height * dpr;
+                sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                sCtx.clearRect(0, 0, width, height);
+
+                const padL = 36;
+                const padR = 16;
+                const padT = 16;
+                const padB = 34;
+                const plotW = Math.max(40, width - padL - padR);
+                const plotH = Math.max(40, height - padT - padB);
+
+                const minWl = 380;
+                const maxWl = 650;
+                const spanWl = maxWl - minWl;
+
+                // Dải màu quang phổ dưới trục X (380–650 nm)
+                const visGrad = sCtx.createLinearGradient(padL, 0, padL + plotW, 0);
+                visGrad.addColorStop(0.00, '#6366f1');
+                visGrad.addColorStop(0.16, '#8b5cf6');
+                visGrad.addColorStop(0.42, '#38bdf8');
+                visGrad.addColorStop(0.70, '#10b981');
+                visGrad.addColorStop(0.85, '#eab308');
+                visGrad.addColorStop(1.00, '#ef4444');
+
+                sCtx.fillStyle = visGrad;
+                sCtx.globalAlpha = 0.65;
+                sCtx.fillRect(padL, padT + plotH + 4, plotW, 7);
+                sCtx.globalAlpha = 1;
+
+                sCtx.font = '10px "JetBrains Mono", monospace';
+                sCtx.textAlign = 'center';
+                [380, 420, 460, 500, 540, 580, 620, 650].forEach(wl => {
+                    const x = padL + ((wl - minWl) / spanWl) * plotW;
+                    const highlightTick = activeLuTab === 'scint' && wl === 420;
+                    sCtx.fillStyle = highlightTick ? '#22d3ee' : '#94a3b8';
+                    sCtx.fillText(`${wl}`, x, padT + plotH + 23);
+
+                    sCtx.beginPath();
+                    sCtx.moveTo(x, padT);
+                    sCtx.lineTo(x, padT + plotH);
+                    sCtx.strokeStyle = highlightTick ? 'rgba(34, 211, 238, 0.35)' : 'rgba(71, 85, 105, 0.22)';
+                    sCtx.stroke();
+                });
+
+                let strokeCol = '#22d3ee';
+                let fillCol = 'rgba(34, 211, 238, 0.14)';
+                if (activeLuTab === 'metal') {
+                    strokeCol = '#818cf8';
+                    fillCol = 'rgba(129, 140, 248, 0.20)';
+                } else if (activeLuTab === 'scint') {
+                    strokeCol = '#a78bfa';
+                    fillCol = 'rgba(167, 139, 250, 0.24)';
+                }
+
+                sCtx.beginPath();
+                sCtx.moveTo(padL, padT + plotH);
+                for (let px = 0; px <= plotW; px++) {
+                    const wl = minWl + (px / plotW) * spanWl;
+                    const y = padT + plotH * (1 - getLuSpectralCurve(wl));
+                    if (px === 0) sCtx.moveTo(padL + px, y);
+                    else sCtx.lineTo(padL + px, y);
+                }
+                sCtx.lineTo(padL + plotW, padT + plotH);
+                sCtx.closePath();
+                sCtx.fillStyle = fillCol;
+                sCtx.fill();
+
+                sCtx.beginPath();
+                for (let px = 0; px <= plotW; px++) {
+                    const wl = minWl + (px / plotW) * spanWl;
+                    const y = padT + plotH * (1 - getLuSpectralCurve(wl));
+                    if (px === 0) sCtx.moveTo(padL + px, y);
+                    else sCtx.lineTo(padL + px, y);
+                }
+                sCtx.strokeStyle = strokeCol;
+                sCtx.lineWidth = 2.5;
+                sCtx.stroke();
+
+                // Điểm tương tác khi di chuột (hover)
+                const hx = padL + ((luHoverWl - minWl) / spanWl) * plotW;
+                const val = getLuSpectralCurve(luHoverWl);
+                const hy = padT + plotH * (1 - val);
+
+                sCtx.strokeStyle = 'rgba(248, 250, 252, 0.35)';
+                sCtx.setLineDash([3, 3]);
+                sCtx.beginPath();
+                sCtx.moveTo(hx, padT);
+                sCtx.lineTo(hx, padT + plotH);
+                sCtx.stroke();
+                sCtx.setLineDash([]);
+
+                sCtx.beginPath();
+                sCtx.arc(hx, hy, 4.5, 0, Math.PI * 2);
+                sCtx.fillStyle = strokeCol;
+                sCtx.fill();
+
+                const metricLabel = activeLuTab === 'scint'
+                    ? 'Cường độ phát xạ Ce³⁺'
+                    : (activeLuTab === 'ion' ? 'Hấp thụ 4f–4f' : 'Phản xạ tương đối');
+                let explain = '';
+                if (activeLuTab === 'metal') {
+                    explain = 'Kim loại Lu phản xạ cao vùng khả kiến; khối lượng riêng ~9,84 g/cm³ cao nhất dãy lanthanide';
+                } else if (activeLuTab === 'ion') {
+                    explain = 'Lu³⁺ (4f¹⁴) có lớp vỏ 4f đóng đầy đủ nên không có chuyển dịch 4f–4f và mang tính nghịch từ';
+                } else {
+                    explain = Math.abs(luHoverWl - 420) <= 25
+                        ? 'Vùng đỉnh phát xạ nhấp nháy Ce³⁺ (~420 nm) của LSO/LYSO phù hợp cho chụp PET'
+                        : 'Cường độ phát xạ nhấp nháy giảm dần cách xa đỉnh ~420 nm của LSO/LYSO (Lu₂SiO₅:Ce)';
+                }
+
+                luSpecHoverReadout.textContent =
+                    `${Math.round(luHoverWl)} nm (${getLuColorName(luHoverWl)}) • ${metricLabel}: ${Math.round(val * 100)}% • ${explain}`;
+            }
+
+            luSpecCanvas.addEventListener('mousemove', (e) => {
+                const rect = luSpecCanvas.getBoundingClientRect();
+                const padL = 36;
+                const padR = 16;
+                const plotW = Math.max(40, rect.width - padL - padR);
+                const relX = Math.min(1, Math.max(0, (e.clientX - rect.left - padL) / plotW));
+                luHoverWl = 380 + relX * 270;
+                drawLuSpectrumChart();
+            });
+
+            luSpecCanvas.addEventListener('mouseleave', () => {
+                luHoverWl = activeLuTab === 'scint' ? 420 : (activeLuTab === 'ion' ? 480 : 520);
+                drawLuSpectrumChart();
+            });
+
+            window.addEventListener('resize', drawLuSpectrumChart);
+            drawLuSpectrumChart();
+
+
+            // =========================================================================
+            // 4. PHÒNG THÍ NGHIỆM (CHẾ ĐỘ A: LSO/LYSO — PET | CHẾ ĐỘ B: ¹⁷⁷Lu & ¹⁷⁶Lu/¹⁷⁶Hf)
+            // =========================================================================
+            const btnLuLabA = document.getElementById('btnLuLabA');
+            const btnLuLabB = document.getElementById('btnLuLabB');
+            const luPetPanel = document.getElementById('luPetPanel');
+            const luIsoPanel = document.getElementById('luIsoPanel');
+            const lu71LabNoteCard = document.getElementById('lu71LabNoteCard');
+            const lu71LabLeftTag = document.getElementById('lu71LabLeftTag');
+            const lu71LabRightTag = document.getElementById('lu71LabRightTag');
+
+            const luCrystalThickSlider = document.getElementById('luCrystalThickSlider');
+            const luCrystalThickValue = document.getElementById('luCrystalThickValue');
+            const luLightYieldSlider = document.getElementById('luLightYieldSlider');
+            const luLightYieldValue = document.getElementById('luLightYieldValue');
+            const luCoincWinSlider = document.getElementById('luCoincWinSlider');
+            const luCoincWinValue = document.getElementById('luCoincWinValue');
+            const luPetEffText = document.getElementById('luPetEffText');
+            const luPetBgText = document.getElementById('luPetBgText');
+
+            const luTherapyDaysSlider = document.getElementById('luTherapyDaysSlider');
+            const luTherapyDaysValue = document.getElementById('luTherapyDaysValue');
+            const luGeoRatioSlider = document.getElementById('luGeoRatioSlider');
+            const luGeoRatioValue = document.getElementById('luGeoRatioValue');
+            const luRemainingActText = document.getElementById('luRemainingActText');
+            const luGeoAgeText = document.getElementById('luGeoAgeText');
+
+            const lu71LabCanvas = document.getElementById('lu71LabCanvas');
+            const lCtx = lu71LabCanvas.getContext('2d');
+            const lu71LabWrapper = document.getElementById('lu71-lab-canvas-wrapper');
+
+            let currentLu71LabMode = 'pet';  // 'pet' | 'iso'
+            let luThickMm = 20;               // 5 .. 30 mm
+            let luYieldK = 28;                // 10 .. 40 k photons/MeV
+            let luCoincNs = 4.5;              // 2 .. 12 ns
+            let luTherapyDays = 6.6;          // 0 .. 28 ngày (t½ ~6,647 ngày)
+            let luGeoRatio = 0.040;           // 0 .. 0.15
+
+            function computeLuPetMetrics() {
+                // Hiệu suất dừng photon 511 keV tăng theo độ dày tinh thể (5–30 mm)
+                const stopEff = Math.min(0.95, 1 - Math.exp(-luThickMm / 13));
+                // Sản lượng ánh sáng nhấp nháy cho photon 511 keV (0,511 MeV)
+                const photonsPer511 = Math.round(luYieldK * 1000 * 0.511);
+                // Độ phân giải thời gian trùng phùng (CTR) cải thiện khi sản lượng ánh sáng cao & cửa sổ trùng phùng phù hợp
+                const yieldNorm = (luYieldK - 10) / 30;
+                const ctrPs = Math.max(155, Math.round(360 - yieldNorm * 165 + (luCoincNs - 2) * 8));
+
+                return {
+                    stopEff,
+                    photonsPer511,
+                    ctrPs,
+                    effStr: `~${Math.round(stopEff * 100)}% phát hiện • CTR ~${ctrPs} ps`,
+                    bgStr: `~${photonsPer511.toLocaleString('vi-VN')} ph @ 511 keV • Cửa sổ ${luCoincNs.toFixed(1).replace('.', ',')} ns`
+                };
+            }
+
+            function computeLuIsoMetrics() {
+                // Chu kỳ bán rã ¹⁷⁷Lu ~ 6,647 ngày
+                const halfLifeLu177 = 6.647;
+                const fracRemaining = Math.pow(0.5, luTherapyDays / halfLifeLu177);
+                const remPct = (fracRemaining * 100).toFixed(1).replace('.', ',');
+
+                // Hằng số phân rã ¹⁷⁶Lu với t½ ~ 3,7 × 10¹⁰ năm: lambda = ln(2) / 3.7e10
+                const tHalf176 = 3.7e10;
+                const lambda176 = Math.LN2 / tHalf176;
+                const ageYears = luGeoRatio > 0 ? Math.log(1 + luGeoRatio) / lambda176 : 0;
+                const ageByr = (ageYears / 1e9).toFixed(2).replace('.', ',');
+
+                return {
+                    fracRemaining,
+                    remPct,
+                    ageByr
+                };
+            }
+
+            function updateLu71LabReadouts() {
+                luCrystalThickValue.textContent = `${luThickMm} mm`;
+                luLightYieldValue.textContent = `${luYieldK} k ph/MeV`;
+                luCoincWinValue.textContent = `${luCoincNs.toFixed(1).replace('.', ',')} ns`;
+
+                const pet = computeLuPetMetrics();
+                luPetEffText.textContent = pet.effStr;
+                luPetBgText.textContent = pet.bgStr;
+
+                luTherapyDaysValue.textContent = `${luTherapyDays.toFixed(1).replace('.', ',')} ngày`;
+                luGeoRatioValue.textContent = luGeoRatio.toFixed(3).replace('.', ',');
+
+                const iso = computeLuIsoMetrics();
+                luRemainingActText.textContent = `~${iso.remPct}% hoạt độ ban đầu`;
+                luGeoAgeText.textContent = `~${iso.ageByr} tỉ năm (t½ ~3,7×10¹⁰ yr)`;
+            }
+
+            btnLuLabA.addEventListener('click', () => {
+                currentLu71LabMode = 'pet';
+                btnLuLabA.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-indigo-400 text-slate-950 shadow-lu71-scint transition-all cursor-pointer';
+                btnLuLabB.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-violet-300 hover:text-white transition-all cursor-pointer';
+                luPetPanel.classList.remove('hidden');
+                luIsoPanel.classList.add('hidden');
+                lu71LabNoteCard.innerHTML = '<strong class="text-indigo-300">Nhấp nháy LSO/LYSO trong chụp PET:</strong> Tinh thể chứa luteti (như LSO/LYSO) kết hợp mật độ cao giúp dừng photon 511 keV hiệu quả với phát xạ nhanh quanh ~420 nm, hỗ trợ xác định thời điểm trùng phùng chính xác.';
+                lu71LabLeftTag.textContent = 'CHẾ ĐỘ A: NHẤP NHÁY PET LSO/LYSO (~420 nm)';
+                lu71LabLeftTag.className = 'text-indigo-300';
+                lu71LabRightTag.textContent = 'SẢN LƯỢNG ÁNH SÁNG, CTR & HIỆU SUẤT PHÁT HIỆN';
+            });
+
+            btnLuLabB.addEventListener('click', () => {
+                currentLu71LabMode = 'iso';
+                btnLuLabB.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-violet-400 text-slate-950 shadow-lu71-nuc transition-all cursor-pointer';
+                btnLuLabA.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-indigo-300 hover:text-white transition-all cursor-pointer';
+                luIsoPanel.classList.remove('hidden');
+                luPetPanel.classList.add('hidden');
+                lu71LabNoteCard.innerHTML = '<strong class="text-violet-300">¹⁷⁷Lu Radioligand &amp; Định tuổi ¹⁷⁶Lu/¹⁷⁶Hf:</strong> Đồng vị ¹⁷⁷Lu có chu kỳ bán rã ~6,647 ngày dùng trong y học hạt nhân, trong khi cặp ¹⁷⁶Lu/¹⁷⁶Hf (t½ ~3,7×10¹⁰ năm) hỗ trợ định tuổi địa chất lâu dài.';
+                lu71LabLeftTag.textContent = 'CHẾ ĐỘ B: ¹⁷⁷Lu (t½ ~6,647 NGÀY) & ¹⁷⁶Lu/¹⁷⁶Hf';
+                lu71LabLeftTag.className = 'text-violet-300';
+                lu71LabRightTag.textContent = 'HOẠT ĐỘ PHÂN RÃ & TIẾN HÓA ĐỊA CHẤT';
+            });
+
+            luCrystalThickSlider.addEventListener('input', (e) => {
+                luThickMm = parseInt(e.target.value, 10);
+                updateLu71LabReadouts();
+            });
+            luLightYieldSlider.addEventListener('input', (e) => {
+                luYieldK = parseInt(e.target.value, 10);
+                updateLu71LabReadouts();
+            });
+            luCoincWinSlider.addEventListener('input', (e) => {
+                luCoincNs = parseFloat(e.target.value);
+                updateLu71LabReadouts();
+            });
+            luTherapyDaysSlider.addEventListener('input', (e) => {
+                luTherapyDays = parseFloat(e.target.value);
+                updateLu71LabReadouts();
+            });
+            luGeoRatioSlider.addEventListener('input', (e) => {
+                luGeoRatio = parseFloat(e.target.value);
+                updateLu71LabReadouts();
+            });
+
+            function resizeLu71LabCanvas() {
+                const rect = lu71LabWrapper.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                lu71LabCanvas.width = rect.width * dpr;
+                lu71LabCanvas.height = rect.height * dpr;
+                lCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', resizeLu71LabCanvas);
+            resizeLu71LabCanvas();
+
+            const scintPhotons = [];
+            for (let i = 0; i < 14; i++) {
+                scintPhotons.push({ t: i / 14, yFrac: (i % 5) / 4 });
+            }
+
+            function renderLu71Lab(timestamp) {
+                const dpr = window.devicePixelRatio || 1;
+                const width = lu71LabCanvas.width / dpr;
+                const height = lu71LabCanvas.height / dpr;
+                if (width === 0 || height === 0) {
+                    requestAnimationFrame(renderLu71Lab);
+                    return;
+                }
+
+                lCtx.clearRect(0, 0, width, height);
+
+                if (currentLu71LabMode === 'pet') {
+                    const pet = computeLuPetMetrics();
+                    const padX = 24;
+                    const topY = 26;
+                    const totalW = Math.max(140, width - padX * 2);
+                    const crysW = Math.max(54, totalW * (0.20 + ((luThickMm - 5) / 25) * 0.34));
+                    const crysH = Math.max(125, height - 92);
+                    const crysX = padX + totalW * 0.32;
+
+                    // Nguồn photon 511 keV đi tới tinh thể LSO/LYSO
+                    const gammaX = padX + 12 + ((timestamp * 0.0014) % 1) * Math.max(20, crysX - padX - 18);
+                    const gammaY = topY + crysH / 2;
+
+                    lCtx.strokeStyle = 'rgba(129, 140, 248, 0.35)';
+                    lCtx.setLineDash([4, 4]);
+                    lCtx.beginPath();
+                    lCtx.moveTo(padX + 10, gammaY);
+                    lCtx.lineTo(crysX, gammaY);
+                    lCtx.stroke();
+                    lCtx.setLineDash([]);
+
+                    lCtx.beginPath();
+                    lCtx.arc(gammaX, gammaY, 5, 0, Math.PI * 2);
+                    lCtx.fillStyle = '#a5b4fc';
+                    lCtx.fill();
+
+                    // Khối tinh thể LSO/LYSO
+                    lCtx.fillStyle = 'rgba(129, 140, 248, 0.24)';
+                    lCtx.strokeStyle = 'rgba(34, 211, 238, 0.78)';
+                    lCtx.lineWidth = 2;
+                    lCtx.beginPath();
+                    lCtx.roundRect(crysX, topY, crysW, crysH, 14);
+                    lCtx.fill();
+                    lCtx.stroke();
+
+                    // Các tia sáng nhấp nháy ~420 nm phát ra từ tinh thể tới bộ thu (PMT / SiPM)
+                    const detX = crysX + crysW + Math.max(40, totalW - (crysX - padX) - crysW - 14);
+                    const speedFactor = 0.004 + (luYieldK / 40) * 0.012;
+                    scintPhotons.forEach(sp => {
+                        sp.t = (sp.t + speedFactor) % 1;
+                        const px = crysX + crysW * 0.5 + sp.t * Math.max(20, detX - (crysX + crysW * 0.5));
+                        const py = topY + 20 + sp.yFrac * (crysH - 40) + Math.sin(sp.t * Math.PI * 3) * 6;
+
+                        lCtx.beginPath();
+                        lCtx.arc(px, py, 3.2, 0, Math.PI * 2);
+                        lCtx.fillStyle = '#22d3ee';
+                        lCtx.fill();
+                    });
+
+                    // Bộ tách sóng / trùng phùng bên phải
+                    lCtx.fillStyle = 'rgba(167, 139, 250, 0.22)';
+                    lCtx.strokeStyle = 'rgba(167, 139, 250, 0.65)';
+                    lCtx.beginPath();
+                    lCtx.roundRect(detX, topY + 12, 16, crysH - 24, 6);
+                    lCtx.fill();
+                    lCtx.stroke();
+
+                    lCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    lCtx.textAlign = 'left';
+                    lCtx.fillStyle = '#a5b4fc';
+                    lCtx.fillText(`511 keV → LSO/LYSO (${luThickMm} mm) • ~420 nm`, padX, topY + crysH + 22);
+
+                    lCtx.fillStyle = '#67e8f9';
+                    lCtx.fillText(
+                        `${pet.effStr.toUpperCase()}  •  CỬA SỔ: ${luCoincNs.toFixed(1).replace('.', ',')} ns`,
+                        padX,
+                        topY + crysH + 38
+                    );
+                } else {
+                    const iso = computeLuIsoMetrics();
+                    const padX = 24;
+                    const topY = 28;
+                    const barW = Math.max(120, width - padX * 2);
+
+                    // Thanh 1: Hoạt độ ¹⁷⁷Lu còn lại (t½ ~ 6,647 ngày)
+                    const actBarY = topY + 26;
+                    lCtx.fillStyle = 'rgba(30, 41, 59, 0.9)';
+                    lCtx.beginPath();
+                    lCtx.roundRect(padX, actBarY, barW, 24, 8);
+                    lCtx.fill();
+
+                    lCtx.fillStyle = 'rgba(167, 139, 250, 0.75)';
+                    lCtx.beginPath();
+                    lCtx.roundRect(padX, actBarY, Math.max(8, barW * iso.fracRemaining), 24, 8);
+                    lCtx.fill();
+
+                    // Thanh 2: Tỉ số đồng vị địa chất ¹⁷⁶Hf/¹⁷⁶Lu & tuổi ước tính
+                    const geoBarY = actBarY + 86;
+                    const geoFrac = Math.min(1, luGeoRatio / 0.15);
+                    lCtx.fillStyle = 'rgba(30, 41, 59, 0.9)';
+                    lCtx.beginPath();
+                    lCtx.roundRect(padX, geoBarY, barW, 24, 8);
+                    lCtx.fill();
+
+                    lCtx.fillStyle = 'rgba(34, 211, 238, 0.72)';
+                    lCtx.beginPath();
+                    lCtx.roundRect(padX, geoBarY, Math.max(8, barW * geoFrac), 24, 8);
+                    lCtx.fill();
+
+                    lCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    lCtx.textAlign = 'left';
+                    lCtx.fillStyle = '#ddd6fe';
+                    lCtx.fillText(
+                        `¹⁷⁷Lu (t½ ~6,647 NGÀY) • t = ${luTherapyDays.toFixed(1).replace('.', ',')} NGÀY • CÒN ~${iso.remPct}%`,
+                        padX,
+                        topY + 14
+                    );
+
+                    lCtx.fillStyle = '#67e8f9';
+                    lCtx.fillText(
+                        `HỆ ¹⁷⁶Lu/¹⁷⁶Hf (t½ ~3,7×10¹⁰ yr) • TỈ SỐ = ${luGeoRatio.toFixed(3).replace('.', ',')} • TUỔI ~${iso.ageByr} TỈ NĂM`,
+                        padX,
+                        geoBarY - 12
+                    );
+                }
+
+                requestAnimationFrame(renderLu71Lab);
+            }
+
+            updateLu71LabReadouts();
+            requestAnimationFrame(renderLu71Lab);
+
+
+            // =========================================================================
+            // 5. BÀI TRẮC NGHIỆM 3 CÂU HỎI VỀ LUTETI (Lu - 71)
+            // =========================================================================
+            const lu71QuizData = [
+                {
+                    question: '1. Luteti (Lu, Z = 71) có vị trí, cấu hình electron và đặc điểm vật lý nổi bật nào trong dãy lanthanide?',
+                    options: [
+                        'Cuối dãy Lanthanide / Khối f (Chu kỳ 6), cấu hình [Xe] 4f¹⁴ 5d¹ 6s², cứng nhất và nặng nhất trong dãy lanthanide (~9,84 g/cm³)',
+                        'Kim loại kiềm Nhóm 1, cấu hình [Xe] 6s¹, nhẹ nhất và mềm nhất trong các kim loại',
+                        'Á kim Nhóm 17, cấu hình [Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁵, tồn tại ở thể khí ở điều kiện thường'
+                    ],
+                    correct: 0,
+                    explanation: 'Chính xác! Luteti (Z = 71, ~174,967 u) nằm ở cuối dãy Lanthanide / Khối f (Chu kỳ 6), có cấu hình [Xe] 4f¹⁴ 5d¹ 6s², khối lượng riêng ~9,84 g/cm³ và là nguyên tố cứng/nặng nhất trong dãy lanthanide.'
+                },
+                {
+                    question: '2. Vì sao tinh thể nhấp nháy LSO/LYSO (Lu₂SiO₅:Ce) chứa Luteti được dùng rộng rãi trong máy chụp PET, và đỉnh phát xạ Ce³⁺ nằm quanh bước sóng nào?',
+                    options: [
+                        'Mật độ cao giúp dừng photon gamma 511 keV hiệu quả và phát xạ nhấp nháy Ce³⁺ nhanh quanh ~420 nm',
+                        'Chỉ hấp thụ sóng vô tuyến và phát xạ tia hồng ngoại xa (~10.000 nm)',
+                        'Là chất cách điện không tương tác với tia gamma 511 keV'
+                    ],
+                    correct: 0,
+                    explanation: 'Đúng vậy! Nhờ mật độ cao để dừng tia gamma 511 keV cùng phát xạ nhấp nháy Ce³⁺ nhanh quanh ~420 nm, tinh thể LSO/LYSO giúp đầu dò PET ghi nhận trùng phùng chính xác.'
+                },
+                {
+                    question: '3. Trong y học hạt nhân và địa niên học, hai đồng vị ¹⁷⁷Lu và ¹⁷⁶Lu có ý nghĩa gì?',
+                    options: [
+                        '¹⁷⁷Lu (t½ ~6,647 ngày) dùng trong liệu pháp đồng vị phóng xạ nhắm trúng đích; ¹⁷⁶Lu (~2,59%, t½ ~3,7×10¹⁰ năm) dùng trong hệ định tuổi ¹⁷⁶Lu/¹⁷⁶Hf',
+                        'Cả hai đều là đồng vị bền không phân rã và chỉ dùng làm chất tạo màu sơn',
+                        '¹⁷⁷Lu có chu kỳ bán rã 1 triệu năm; ¹⁷⁶Lu phân hạch nhanh như urani-235'
+                    ],
+                    correct: 0,
+                    explanation: 'Tuyệt vời! ¹⁷⁷Lu (chu kỳ bán rã ~6,647 ngày) được ứng dụng trong liệu pháp radioligand y học hạt nhân, còn ¹⁷⁶Lu (~2,59%, t½ ~3,7×10¹⁰ năm) phân rã β⁻ thành ¹⁷⁶Hf và phục vụ định tuổi địa chất.'
+                }
+            ];
+
+            const lu71QuizContainer = document.getElementById('lu71QuizContainer');
+            const lu71QuizScore = document.getElementById('lu71QuizScore');
+            const resetLu71QuizBtn = document.getElementById('resetLu71QuizBtn');
+            let lu71QuizAnswers = [null, null, null];
+
+            function renderLu71Quiz() {
+                lu71QuizContainer.innerHTML = '';
+                let score = 0;
+                lu71QuizAnswers.forEach((ans, idx) => {
+                    if (ans === lu71QuizData[idx].correct) score++;
+                });
+                lu71QuizScore.textContent = `${score} / ${lu71QuizData.length}`;
+
+                lu71QuizData.forEach((q, qIdx) => {
+                    const card = document.createElement('div');
+                    card.className = 'p-5 rounded-2xl bg-slate-950/90 border border-slate-800 flex flex-col justify-between space-y-4';
+
+                    const title = document.createElement('h4');
+                    title.className = 'font-bold text-white text-sm sm:text-base leading-snug';
+                    title.textContent = q.question;
+                    card.appendChild(title);
+
+                    const optsBox = document.createElement('div');
+                    optsBox.className = 'space-y-2';
+
+                    q.options.forEach((optText, oIdx) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        const chosen = lu71QuizAnswers[qIdx];
+                        const answered = chosen !== null;
+
+                        let cls = 'w-full text-left p-3 rounded-xl border text-xs sm:text-sm transition-all cursor-pointer ';
+                        if (!answered) {
+                            cls += 'bg-slate-900/90 border-slate-800 hover:border-indigo-400/60 text-slate-200';
+                        } else if (oIdx === q.correct) {
+                            cls += 'bg-emerald-950/75 border-emerald-400 text-emerald-200 font-semibold';
+                        } else if (oIdx === chosen) {
+                            cls += 'bg-rose-950/75 border-rose-500 text-rose-200';
+                        } else {
+                            cls += 'bg-slate-900/40 border-slate-800/60 text-slate-500';
+                        }
+
+                        btn.className = cls;
+                        btn.textContent = optText;
+                        btn.disabled = answered;
+                        btn.addEventListener('click', () => {
+                            lu71QuizAnswers[qIdx] = oIdx;
+                            renderLu71Quiz();
+                        });
+                        optsBox.appendChild(btn);
+                    });
+
+                    card.appendChild(optsBox);
+
+                    const fb = document.createElement('div');
+                    if (lu71QuizAnswers[qIdx] !== null) {
+                        const ok = lu71QuizAnswers[qIdx] === q.correct;
+                        fb.className = `p-3 rounded-xl text-xs leading-relaxed ${
+                            ok
+                                ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-300'
+                                : 'bg-rose-500/10 border border-rose-500/30 text-rose-300'
+                        }`;
+                        fb.innerHTML = `<strong>${ok ? 'Chính xác!' : 'Chưa đúng!'}</strong> ${q.explanation}`;
+                    } else {
+                        fb.className = 'text-[11px] font-mono text-slate-500';
+                        fb.textContent = 'Nhấp vào một đáp án để chấm điểm tự động và xem giải thích chi tiết.';
+                    }
+                    card.appendChild(fb);
+
+                    lu71QuizContainer.appendChild(card);
+                });
+            }
+
+            resetLu71QuizBtn.addEventListener('click', () => {
+                lu71QuizAnswers = [null, null, null];
+                renderLu71Quiz();
+            });
+
+            renderLu71Quiz();
+        });
+    </script>
+</body>
+</html>
